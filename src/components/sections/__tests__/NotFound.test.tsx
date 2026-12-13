@@ -20,7 +20,7 @@ describe("NotFound Component", () => {
 
   it("should display error description", () => {
     const errorText = screen.getByText(
-      /sorry, we couldn't find the page you're looking for/i
+      /sorry, we couldn’t find the page you’re looking for/i
     );
     expect(errorText).toBeInTheDocument();
   });

@@ -498,7 +498,7 @@ const MobileGallery = () => {
   return (
     <section
       id="gallery"
-      className="px-4 sm:px-6 pb-16 sm:pb-20"
+      className="scroll-mt-24 px-4 sm:px-6 pb-16 sm:pb-20"
     >
       <motion.div
         className="mx-auto max-w-2xl columns-2 gap-3 sm:gap-4 [column-fill:_balance]"

@@ -2,12 +2,8 @@ import React from "react";
 import { render, screen } from "@testing-library/react";
 import AboutMe from "../AboutMe";
 
-// Mock framer-motion to avoid animation-related issues in tests
-jest.mock("framer-motion", () => ({
-  motion: {
-    div: ({ children, ...props }: any) => <div {...props}>{children}</div>,
-  },
-}));
+import { fireEvent } from "@testing-library/react";
+import { travelStatus, formatTravelDate, travelLocations } from "../../../data/travelLocations";
 
 describe("AboutMe", () => {
   beforeEach(() => {
@@ -34,7 +30,7 @@ describe("AboutMe", () => {
   });
 
   test("renders background decorative elements", () => {
-    const decorativeSvg = screen.getByRole("presentation");
+    const decorativeSvg = document.querySelector("#about > svg[aria-hidden=true]");
     expect(decorativeSvg).toHaveClass(
       "absolute",
       "inset-x-0",
@@ -42,4 +38,25 @@ describe("AboutMe", () => {
       "-z-10"
     );
   });
+
+  test("links directly to the project grid", () => {
+    expect(screen.getByRole("link", { name: "See my work!" })).toHaveAttribute("href", "#projects-all");
+  });
+
+  test("shows a selectable city map without a Google key", () => {
+    expect(screen.queryByText(/GOOGLE_MAPS_API_KEY/)).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Tokyo/ }));
+    expect(screen.getByTitle("Map of Tokyo, Japan")).toHaveAttribute("src", expect.stringContaining("openstreetmap.org"));
+    expect(screen.getByText("Hotel Plus Hostel TOKYO ASAKUSA 1")).toBeInTheDocument();
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(screen.queryByText("Hotel Plus Hostel TOKYO ASAKUSA 1")).not.toBeInTheDocument();
+  });
+});
+
+test("trip dates remain stable in US time zones and roll over after checkout", () => {
+  const tokyo = travelLocations.find(trip => trip.city === "Tokyo")!;
+  expect(travelStatus(tokyo, new Date("2025-07-28"))).toBe("upcoming");
+  expect(travelStatus(tokyo, new Date("2025-07-30"))).toBe("past");
+  expect(formatTravelDate({ ...tokyo, status: "upcoming" })).toBe("Jul 2025");
+  expect(formatTravelDate({ ...tokyo, status: "past" })).toBe("Jul 25, 2025 – Jul 29, 2025");
 });

@@ -25,7 +25,7 @@ const AboutMe = () => {
       x: 0,
       opacity: 1,
       scale: 1,
-      transition: { type: "spring", stiffness: 60, damping: 15 },
+      transition: { type: "spring" as const, stiffness: 60, damping: 15 },
     },
   };
 
@@ -44,7 +44,7 @@ const AboutMe = () => {
       opacity: 1,
       y: 0,
       filter: "blur(0px)",
-      transition: { type: "spring", stiffness: 80, damping: 20 },
+      transition: { type: "spring" as const, stiffness: 80, damping: 20 },
     },
   };
 
@@ -118,13 +118,11 @@ const AboutMe = () => {
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: 0.5 }}
               >
-                I am a Dallas, TX based <b>software engineer</b> with a passion
-                for <b>mobile application development/design.</b> I also love
-                doing <b>photography and videography</b> in my free time.
-                I&apos;m 22 and currently a student at the University of Texas
-                at Dallas. I have worked on a variety of mobile applications to
-                web applications and I am always looking for new opportunities
-                to learn and grow!
+                I’m a <b>software engineer</b> based in Dallas. I build mobile
+                and web apps, including Routora, which helps drivers plan
+                multi-stop routes. I studied computer science at UT Dallas.
+                Outside of work, you’ll usually find me behind a camera
+                shooting <b>photos and videos</b>.
               </motion.p>
               <motion.div
                 className="mt-10 flex items-center gap-x-6"
@@ -133,16 +131,17 @@ const AboutMe = () => {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: 0.7, type: "spring", stiffness: 200 }}
               >
-                <motion.button
-                  className="relative inline-flex h-12 overflow-hidden rounded-md p-[1px] focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slae-50"
+                <motion.a
+                  href="#projects-all"
+                  className="relative inline-flex h-12 overflow-hidden rounded-md p-[1px] focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                 >
                   <span className="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]" />
                   <span className="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-md hover:bg-slate-900/25 bg-slate-950 px-3 py-1 text-sm font-medium text-white backdrop-blur-3xl">
-                    <a href="#projects-all">See my work!</a>
+                    See my work!
                   </span>
-                </motion.button>
+                </motion.a>
               </motion.div>
             </div>
 

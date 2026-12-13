@@ -1,9 +1,7 @@
-import { Link } from "react-router-dom";
 import {
   BuildingOffice2Icon,
   EnvelopeIcon,
   PhoneIcon,
-  HomeIcon,
   ArrowDownTrayIcon,
 } from "@heroicons/react/24/outline";
 
@@ -65,14 +63,14 @@ export default function Contact() {
                 />
               </div>
             </div>
-            <motion.h2
+            <motion.h1
               className="text-pretty text-4xl font-semibold tracking-tight text-white sm:text-5xl"
               initial={{ opacity: 0, x: -30 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, ease: [0.16, 0.77, 0.47, 0.97] }}
             >
               Get in touch
-            </motion.h2>
+            </motion.h1>
             <dl className="mt-10 space-y-4 text-base/7 text-gray-300">
               <motion.div
                 className="flex gap-x-4"
@@ -103,7 +101,7 @@ export default function Contact() {
                   />
                 </dt>
                 <dd>
-                  <a href="tel:+1 (469) 389-0421" className="hover:text-white">
+                  <a href="tel:+14693890421" className="hover:text-white">
                     +1 (469) 389-0421
                   </a>
                 </dd>
@@ -136,7 +134,7 @@ export default function Contact() {
 
         {/* Right Column */}
         <motion.div
-          className="px-6 pt-12 sm:scroll-pt-24 lg:px-8 lg:py-48"
+          className="px-6 pt-12 pb-28 sm:scroll-pt-24 lg:px-8 lg:py-48"
           initial={{ opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
@@ -165,7 +163,7 @@ export default function Contact() {
                 transition={{ duration: 0.3, delay: 0.2 }}
                 whileHover={{ scale: 1.05 }}
               >
-                <img className="h-6 w-6" src={InstagramIcon} alt="Instagram" />
+                <img className="h-6 w-6" src={InstagramIcon} alt="" />
                 <span>Instagram</span>
               </motion.a>
 
@@ -179,7 +177,7 @@ export default function Contact() {
                 transition={{ duration: 0.3, delay: 0.3 }}
                 whileHover={{ scale: 1.05 }}
               >
-                <img className="h-6 w-6" src={LinkedInIcon} alt="LinkedIn" />
+                <img className="h-6 w-6" src={LinkedInIcon} alt="" />
                 <span>LinkedIn</span>
               </motion.a>
 
@@ -193,13 +191,13 @@ export default function Contact() {
                 transition={{ duration: 0.3, delay: 0.4 }}
                 whileHover={{ scale: 1.05 }}
               >
-                <img className="h-6 w-6" src={GithubIcon} alt="GitHub" />
+                <img className="h-6 w-6" src={GithubIcon} alt="" />
                 <span>GitHub</span>
               </motion.a>
 
               <motion.a
                 href={shoaib_resume}
-                download
+                download="Shoaib_Huq_Resume.pdf"
                 className="flex items-center gap-x-4 rounded-lg bg-blue-600/50 px-6 py-4 text-white hover:bg-blue-500/50 transition-colors duration-200"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}

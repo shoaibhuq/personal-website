@@ -67,7 +67,7 @@ import { motion } from "motion/react";
 export default function Footer() {
   return (
     <motion.footer
-      className="bg-transparent"
+      className="bg-transparent pb-12"
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
@@ -79,6 +79,8 @@ export default function Footer() {
             <motion.a
               key={item.name}
               href={item.href}
+              target="_blank"
+              rel="noopener noreferrer"
               className="text-gray-400 hover:text-gray-200"
               initial={{ opacity: 0, scale: 0 }}
               whileInView={{ opacity: 1, scale: 1 }}
@@ -93,7 +95,7 @@ export default function Footer() {
         </div>
         <div className="mt-8 md:order-1 md:mt-0">
           <p className="text-center text-xs leading-5 text-gray-500">
-            Shoaib Huq - Built with Love ❤️.
+            © {new Date().getFullYear()} Shoaib Huq - Built with Love ❤️.
           </p>
         </div>
       </div>

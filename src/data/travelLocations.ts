@@ -18,13 +18,12 @@ export interface TravelLocation {
   coordinates: [number, number];
 }
 
-export const travelLocations: TravelLocation[] = [
+const trips: Omit<TravelLocation, "status">[] = [
   {
     label: "Houston, TX, USA",
     city: "Houston",
     region: "Texas",
     country: "USA",
-    status: "past",
     sourceType: "hotel",
     sourceName: "SpringHill Suites Houston Medical Center/NRG Park",
     checkIn: "2025-08-08",
@@ -36,7 +35,6 @@ export const travelLocations: TravelLocation[] = [
     city: "Busan",
     region: null,
     country: "South Korea",
-    status: "past",
     sourceType: "hotel",
     sourceName: "Travel Light Hostel",
     checkIn: "2025-07-10",
@@ -48,7 +46,6 @@ export const travelLocations: TravelLocation[] = [
     city: "Seoul",
     region: null,
     country: "South Korea",
-    status: "past",
     sourceType: "hotel",
     sourceName: "Namsan Guesthouse",
     checkIn: "2025-07-11",
@@ -60,7 +57,6 @@ export const travelLocations: TravelLocation[] = [
     city: "Osaka",
     region: "Osaka Prefecture",
     country: "Japan",
-    status: "past",
     sourceType: "hotel",
     sourceName: "Hostel Q",
     checkIn: "2025-07-16",
@@ -72,7 +68,6 @@ export const travelLocations: TravelLocation[] = [
     city: "Kyoto",
     region: "Kyoto Prefecture",
     country: "Japan",
-    status: "past",
     sourceType: "hotel",
     sourceName: "Piece Hostel Sanjo",
     checkIn: "2025-07-20",
@@ -84,7 +79,6 @@ export const travelLocations: TravelLocation[] = [
     city: "Tokyo",
     region: "Tokyo",
     country: "Japan",
-    status: "past",
     sourceType: "hotel",
     sourceName: "Hotel Plus Hostel TOKYO ASAKUSA 1",
     checkIn: "2025-07-25",
@@ -96,7 +90,6 @@ export const travelLocations: TravelLocation[] = [
     city: "Newark",
     region: "New Jersey",
     country: "USA",
-    status: "past",
     sourceType: "flight",
     sourceName: "Spirit Airlines",
     departDate: "2026-01-22",
@@ -109,7 +102,6 @@ export const travelLocations: TravelLocation[] = [
     city: "Mexico City",
     region: null,
     country: "Mexico",
-    status: "past",
     sourceType: "hotel",
     sourceName: "Casa Carmelia La Condesa",
     checkIn: "2026-02-11",
@@ -121,7 +113,6 @@ export const travelLocations: TravelLocation[] = [
     city: "Fort Lauderdale",
     region: "Florida",
     country: "USA",
-    status: "past",
     sourceType: "flight",
     sourceName: "Spirit Airlines",
     departDate: "2026-03-26",
@@ -134,7 +125,6 @@ export const travelLocations: TravelLocation[] = [
     city: "Dania Beach",
     region: "Florida",
     country: "USA",
-    status: "past",
     sourceType: "hotel",
     sourceName: "Wyndham Garden Ft Lauderdale Airport & Cruise Port",
     checkIn: "2026-03-30",
@@ -146,7 +136,6 @@ export const travelLocations: TravelLocation[] = [
     city: "Las Vegas",
     region: "Nevada",
     country: "USA",
-    status: "upcoming",
     sourceType: "hotel",
     sourceName: "SAHARA Las Vegas",
     checkIn: "2026-05-21",
@@ -158,7 +147,6 @@ export const travelLocations: TravelLocation[] = [
     city: "St. George",
     region: "Utah",
     country: "USA",
-    status: "upcoming",
     sourceType: "hotel",
     sourceName: "St. George Inn and Suites",
     checkIn: "2026-05-22",
@@ -166,6 +154,18 @@ export const travelLocations: TravelLocation[] = [
     coordinates: [-113.5684, 37.0965],
   },
 ];
+
+export function travelStatus(trip: Omit<TravelLocation, "status">, today: Date): TravelStatus {
+  const end = trip.checkOut ?? trip.returnDate ?? trip.checkIn ?? trip.departDate;
+  // Keep exact dates hidden through the final day of a trip.
+  return end && end >= today.toISOString().slice(0, 10) ? "upcoming" : "past";
+}
+
+const today = new Date();
+export const travelLocations: TravelLocation[] = trips.map(trip => ({
+  ...trip,
+  status: travelStatus(trip, today),
+}));
 
 /** Format a location's date range for display.
  *
@@ -181,6 +181,7 @@ export function formatTravelDate(loc: TravelLocation): string {
   const fmtFull = (iso: string) => {
     const d = new Date(iso);
     return d.toLocaleDateString("en-US", {
+      timeZone: "UTC",
       month: "short",
       day: "numeric",
       year: "numeric",
@@ -190,6 +191,7 @@ export function formatTravelDate(loc: TravelLocation): string {
   const fmtMonth = (iso: string) => {
     const d = new Date(iso);
     return d.toLocaleDateString("en-US", {
+      timeZone: "UTC",
       month: "short",
       year: "numeric",
     });

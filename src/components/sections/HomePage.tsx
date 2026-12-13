@@ -32,9 +32,7 @@ const HomePage = () => {
           <AboutMe />
           <Projects />
         </main>
-        <footer>
-          <Footer />
-        </footer>
+        <Footer />
       </div>
     </div>
   );

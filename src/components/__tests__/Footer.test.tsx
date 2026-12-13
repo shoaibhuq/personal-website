@@ -12,7 +12,7 @@ describe("Footer", () => {
     expect(socialLinks.length).toBeGreaterThan(0);
 
     // Check for specific social media links
-    const socialIcons = screen.getAllByRole("img", { hidden: true });
+    const socialIcons = document.querySelectorAll("footer a svg[aria-hidden=true]");
     expect(socialIcons.length).toBeGreaterThan(0);
   });
 
@@ -24,7 +24,7 @@ describe("Footer", () => {
 
   test("has proper styling classes", () => {
     const footerElement = screen.getByRole("contentinfo");
-    expect(footerElement).toHaveClass("bg-black");
+    expect(footerElement).toHaveClass("bg-transparent");
 
     const container = footerElement.querySelector("div");
     expect(container).toHaveClass("mx-auto", "max-w-7xl");

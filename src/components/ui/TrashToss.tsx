@@ -87,8 +87,11 @@ export default function TrashToss() {
   const [score, setScore] = useState(0);
   const [highScore, setHighScore] = useState<number>(() => {
     if (typeof window === "undefined") return 0;
-    const saved = window.localStorage.getItem(LS_KEY);
-    return saved ? parseInt(saved, 10) || 0 : 0;
+    try {
+      return Number.parseInt(window.localStorage.getItem(LS_KEY) ?? "", 10) || 0;
+    } catch {
+      return 0;
+    }
   });
   const [canX, setCanX] = useState(() => randInt(CAN_MIN_X, CAN_MAX_X));
 
@@ -152,8 +155,10 @@ export default function TrashToss() {
     (newScore: number) => {
       setHighScore((prev) => {
         if (newScore <= prev) return prev;
-        if (typeof window !== "undefined") {
+        try {
           window.localStorage.setItem(LS_KEY, String(newScore));
+        } catch {
+          // Storage can be unavailable in private browsing.
         }
         postHighScore(newScore);
         return newScore;

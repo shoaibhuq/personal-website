@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   APIProvider,
   Map,
@@ -156,19 +156,16 @@ function GlassMarker({
 /* ---------------- Main ---------------- */
 
 export default function TravelMap() {
+  const stage = useRef<HTMLDivElement>(null);
+  const [mapFailed, setMapFailed] = useState(false);
+  const useGoogle = Boolean(API_KEY) && !mapFailed;
   const [selected, setSelected] = useState<TravelLocation | null>(null);
   const [hovered, setHovered] = useState<TravelLocation | null>(null);
 
   const stats = useMemo(() => {
     const countries = new Set(travelLocations.map((l) => l.country));
-    const cities = new Set(travelLocations.map((l) => l.city));
-    const upcoming = travelLocations.filter(
-      (l) => l.status === "upcoming"
-    ).length;
     return {
       countries: countries.size,
-      cities: cities.size,
-      upcoming,
       total: travelLocations.length,
     };
   }, []);
@@ -213,8 +210,7 @@ export default function TravelMap() {
             Places I've been
           </h2>
           <p className="mt-4 text-sm sm:text-base text-gray-300/80 max-w-2xl mx-auto">
-            Every pin is a memory. Tap a dot on the map — or a card below — to
-            see when I stayed there. Drag and zoom to explore.
+            Select a trip to explore the city on the map.
           </p>
         </motion.div>
 
@@ -223,8 +219,13 @@ export default function TravelMap() {
           spotlightColor="rgba(236, 72, 153, 0.12)"
         >
           {/* Map stage */}
-          <div className="relative rounded-2xl overflow-hidden border border-white/10 bg-[#15131d] ring-1 ring-inset ring-white/5">
-            {/* Gradient hints layered above the map */}
+          <div ref={stage} className="relative scroll-mt-24 rounded-2xl overflow-hidden border border-white/10 bg-[#15131d] ring-1 ring-inset ring-white/5">
+            {!useGoogle && (
+              <div className="px-4 py-3 text-sm font-semibold text-white" aria-live="polite">
+                {(selected ?? sortedLocations[0]).label}
+              </div>
+            )}
+            {useGoogle && (
             <div
               aria-hidden
               className="pointer-events-none absolute inset-0 z-20"
@@ -235,17 +236,18 @@ export default function TravelMap() {
               {/* Vignette */}
               <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_45%,rgba(0,0,0,0.6)_100%)]" />
             </div>
+            )}
 
-            <div className="relative aspect-[16/11] sm:aspect-[16/9] w-full">
-              {API_KEY ? (
-                <APIProvider apiKey={API_KEY}>
+            <div className="relative aspect-[16/11] min-h-64 sm:aspect-[16/9] w-full">
+              {useGoogle ? (
+                <APIProvider apiKey={API_KEY} onError={() => setMapFailed(true)}>
                   <Map
                     mapId={MAP_ID}
                     defaultCenter={DEFAULT_CENTER}
                     defaultZoom={2}
                     minZoom={2}
                     maxZoom={14}
-                    gestureHandling="greedy"
+                    gestureHandling="cooperative"
                     disableDefaultUI={false}
                     zoomControl
                     fullscreenControl={false}
@@ -267,31 +269,8 @@ export default function TravelMap() {
                   </Map>
                 </APIProvider>
               ) : (
-                <MissingKeyFallback />
+                <CityMap location={selected ?? sortedLocations[0]} />
               )}
-            </div>
-
-            {/* Top-left stat chips overlay */}
-            <div className="pointer-events-none absolute top-3 left-3 sm:top-4 sm:left-4 z-30 flex flex-wrap gap-2">
-              <StatChip label="Countries" value={stats.countries} />
-              <StatChip label="Cities" value={stats.cities} />
-              <StatChip
-                label="Upcoming"
-                value={stats.upcoming}
-                accent="pink"
-              />
-            </div>
-
-            {/* Top-right legend */}
-            <div className="pointer-events-none absolute top-3 right-3 sm:top-4 sm:right-4 z-30 flex flex-col gap-1.5 text-[10px] sm:text-xs">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-black/70 backdrop-blur-md px-2.5 py-1 border border-white/10 text-emerald-300">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                Past
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-black/70 backdrop-blur-md px-2.5 py-1 border border-white/10 text-pink-300">
-                <span className="h-1.5 w-1.5 rounded-full bg-pink-400 animate-pulse" />
-                Upcoming
-              </span>
             </div>
 
             {/* Bottom-right detail card — appears when a location is selected */}
@@ -306,7 +285,7 @@ export default function TravelMap() {
                     stiffness: 260,
                     damping: 24,
                   }}
-                  className="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 z-30 w-[calc(100%-1.5rem)] sm:w-80 max-w-[calc(100%-1.5rem)]"
+                  className="relative z-30 p-2"
                 >
                   <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-black/75 backdrop-blur-xl shadow-2xl shadow-black/60">
                     {/* Gradient top border */}
@@ -394,7 +373,11 @@ export default function TravelMap() {
                   <li key={loc.label}>
                     <button
                       type="button"
-                      onClick={() => setSelected(isSelected ? null : loc)}
+                      aria-pressed={isSelected}
+                      onClick={() => {
+                        setSelected(isSelected ? null : loc);
+                        if (!isSelected) stage.current?.scrollIntoView({ block: "nearest" });
+                      }}
                       onMouseEnter={() => setHovered(loc)}
                       onMouseLeave={() => setHovered(null)}
                       className={`group/tc w-full text-left rounded-xl border px-3.5 py-3 transition-all duration-300 min-h-[60px] ${
@@ -450,43 +433,22 @@ export default function TravelMap() {
 
 /* ---------------- Helpers ---------------- */
 
-function StatChip({
-  label,
-  value,
-  accent = "purple",
-}: {
-  label: string;
-  value: number;
-  accent?: "purple" | "pink";
-}) {
-  return (
-    <div className="pointer-events-auto rounded-xl border border-white/15 bg-black/70 backdrop-blur-xl px-3 py-1.5 shadow-lg shadow-black/40">
-      <div className="flex items-baseline gap-1.5">
-        <span
-          className={`text-base sm:text-lg font-bold ${
-            accent === "pink" ? "text-pink-300" : "text-purple-200"
-          }`}
-        >
-          {value}
-        </span>
-        <span className="text-[9px] sm:text-[10px] uppercase tracking-wider text-gray-400">
-          {label}
-        </span>
-      </div>
-    </div>
-  );
-}
+function CityMap({ location }: { location: TravelLocation }) {
+  const [lng, lat] = location.coordinates;
+  const bounds = [lng - 0.32, lat - 0.2, lng + 0.32, lat + 0.2];
+  const params = new URLSearchParams({
+    bbox: bounds.join(","),
+    layer: "mapnik",
+    marker: [lat, lng].join(","),
+  });
 
-function MissingKeyFallback() {
   return (
-    <div className="flex h-full w-full flex-col items-center justify-center gap-3 p-6 text-center">
-      <Globe2 className="h-10 w-10 text-purple-400/60" />
-      <p className="text-sm font-semibold text-white">Map unavailable</p>
-      <p className="text-xs text-gray-400 max-w-xs">
-        Add <code className="text-purple-300">GOOGLE_MAPS_API_KEY</code> to your{" "}
-        <code className="text-purple-300">.env</code> file to enable the
-        interactive travel map.
-      </p>
-    </div>
+    <iframe
+      title={`Map of ${location.city}, ${location.country}`}
+      src={`https://www.openstreetmap.org/export/embed.html?${params}`}
+      loading="lazy"
+      referrerPolicy="no-referrer"
+      className="h-full w-full border-0"
+    />
   );
 }

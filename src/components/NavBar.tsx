@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Dialog } from "@headlessui/react";
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
-import { motion, AnimatePresence } from "motion/react";
+import { motion } from "motion/react";
 
 import { Link } from "react-router-dom";
 
@@ -25,7 +25,7 @@ export default function NavBar() {
 
   return (
     <motion.header
-      className="border-white border bg-black/70 backdrop-blur-sm border-opacity-15 border-t-0 border-x-0"
+      className="fixed inset-x-0 top-0 z-50 border-white border bg-black/70 backdrop-blur-sm border-opacity-15 border-t-0 border-x-0"
       initial={{ y: -100, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, ease: [0.16, 0.77, 0.47, 0.97] }}
@@ -95,21 +95,20 @@ export default function NavBar() {
       </nav>
       <Dialog
         as="div"
-        className="lg:hidden"
+        className="relative z-[100] lg:hidden"
         open={mobileMenuOpen}
         onClose={setMobileMenuOpen}
       >
         <div className="fixed inset-0 z-10" />
         <Dialog.Panel className="fixed inset-y-0 right-0 z-10 w-full overflow-y-auto bg-gray-900 px-6 py-6 sm:max-w-sm sm:ring-1 sm:ring-white/10">
           <div className="flex items-center justify-between">
-            <a href="#/" className="-m-1.5 p-1.5">
-              <span className="sr-only">shoaibhuq.com</span>
-              <img
-                className="h-8 w-auto"
-                src="https://tailwindui.com/img/logos/mark.svg?color=indigo&shade=500"
-                alt=""
-              />
-            </a>
+            <Link
+              to="/"
+              onClick={() => setMobileMenuOpen(false)}
+              className="-m-1.5 p-1.5 font-semibold text-white"
+            >
+              shoaibhuq.com
+            </Link>
             <button
               type="button"
               className="-m-2.5 rounded-md p-2.5 text-gray-400"

@@ -19,6 +19,8 @@ import type { ComponentType } from "react";
 import SpotlightCard from "../ui/SpotlightCard";
 import ScrollStack, { ScrollStackItem } from "../ui/ScrollStack";
 
+const profile = "https://github.com/shoaibhuq";
+
 type Project = {
   id: number;
   name: string;
@@ -69,7 +71,7 @@ const posts: Project[] = [
   {
     id: 4,
     name: "AR Chess @ UTD Plaza",
-    href: "https://github.com/shoaibhuq",
+    href: profile,
     type: "AR Experience",
     description:
       "Life-size, three-dimensional augmented reality chess experience designed for the UTD chess plaza. Play on the real plaza with virtual pieces tracked in AR.",
@@ -83,7 +85,7 @@ const posts: Project[] = [
   {
     id: 5,
     name: "TI Unit Test Generator",
-    href: "https://github.com/shoaibhuq",
+    href: profile,
     type: "Capstone · AI",
     description:
       "Texas Instruments capstone — a VS Code extension that generates unit tests for TI-specific C modules using LLM workflows. Built with LangChain + LangGraph, with careful thought on retrieval pipelines, classifier selection, evaluation, and reproducibility.",
@@ -96,7 +98,7 @@ const posts: Project[] = [
   {
     id: 6,
     name: "Restaurant Roulette",
-    href: "https://github.com/shoaibhuq",
+    href: profile,
     type: "Mobile App",
     description:
       "A gamified way to pick where to eat — spin the wheel and discover restaurants based on your cuisine, price, distance, and rating preferences. Designed around product structure, API choice, and playful UX.",
@@ -109,7 +111,7 @@ const posts: Project[] = [
   {
     id: 7,
     name: "Brew — Coffee Rating App",
-    href: "https://github.com/shoaibhuq",
+    href: profile,
     type: "Mobile App",
     description:
       "Beli, but for coffee. Mobile-first app for rating coffee shops and individual drinks, with thinking around AWS/GCP infra, Google Places cost modeling, future commerce for beans and gear, and a clean UX structure.",
@@ -122,7 +124,7 @@ const posts: Project[] = [
   {
     id: 8,
     name: "Lift — Natural Language Gym App",
-    href: "https://github.com/shoaibhuq",
+    href: profile,
     type: "Mobile App",
     description:
       'Workout logging without the friction. Type notes naturally ("bench 3x5 @185") and the app parses exercises, reps, sets, and weight. Roadmap includes fuzzy autocomplete, trainer-uploaded routines, Apple Health sync, and 3D body scanning.',
@@ -168,7 +170,7 @@ function ProjectCardFull({ post }: { post: Project }) {
       </div>
 
       {/* Title + type */}
-      <div className="flex items-start justify-between gap-3 mb-2">
+      <div className="flex items-start flex-wrap justify-between gap-3 mb-2">
         <h3 className="text-lg sm:text-xl font-bold text-white leading-tight">
           {post.name}
         </h3>
@@ -199,7 +201,7 @@ function ProjectCardFull({ post }: { post: Project }) {
         rel="noopener noreferrer"
         className="group/cta inline-flex items-center justify-between gap-2 mt-auto py-3 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-sm font-semibold text-white transition-colors min-h-[44px]"
       >
-        <span>View Project</span>
+        <span>{post.href === profile ? "GitHub profile" : "View project"}</span>
         <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5" />
       </a>
     </SpotlightCard>
@@ -213,6 +215,7 @@ function ProjectCardCompact({ post }: { post: Project }) {
       href={post.href}
       target="_blank"
       rel="noopener noreferrer"
+      aria-label={post.href === profile ? `${post.name} (GitHub profile)` : post.name}
       className="group/card h-full"
     >
       <SpotlightCard
@@ -335,18 +338,17 @@ export default function Projects() {
               All projects
             </h3>
             <p className="text-sm text-neutral-400 mt-1">
-              {posts.length} total — toggle the view
+              {posts.length} total
             </p>
           </div>
           <div
-            role="tablist"
+            role="group"
             aria-label="View mode"
             className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/5 p-1 backdrop-blur-sm"
           >
             <button
               type="button"
-              role="tab"
-              aria-selected={!compact}
+              aria-pressed={!compact}
               onClick={() => setCompact(false)}
               className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors min-h-[36px] ${
                 !compact
@@ -359,8 +361,7 @@ export default function Projects() {
             </button>
             <button
               type="button"
-              role="tab"
-              aria-selected={compact}
+              aria-pressed={compact}
               onClick={() => setCompact(true)}
               className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors min-h-[36px] ${
                 compact
