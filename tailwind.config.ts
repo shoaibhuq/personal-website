@@ -1,10 +1,6 @@
-/** @type {import('tailwindcss').Config} */
-
+import type { Config } from "tailwindcss";
 import defaultTheme from "tailwindcss/defaultTheme";
-
-const {
-  default: flattenColorPalette,
-} = require("tailwindcss/lib/util/flattenColorPalette");
+import animate from "tailwindcss-animate";
 
 export default {
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
@@ -66,30 +62,6 @@ export default {
   	}
   },
 
-  colors: {
-    transparent: "transparent",
-    current: "currentColor",
-    white: "#ffffff",
-    black: "#101010",
-    purple: "#3f3cbb",
-    midnight: "#121063",
-    metal: "#565584",
-    tahiti: "#3ab7bf",
-    silver: "#ecebff",
-    "bubble-gum": "#ff77e9",
-    bermuda: "#78dcca",
-  },
-  darkMode: ["class", "class"],
-  plugins: [addVariablesForColors, require("tailwindcss-animate")],
-};
-
-function addVariablesForColors({ addBase, theme }: any) {
-  let allColors = flattenColorPalette(theme("colors"));
-  let newVars = Object.fromEntries(
-    Object.entries(allColors).map(([key, val]) => [`--${key}`, val])
-  );
-
-  addBase({
-    ":root": newVars,
-  });
-}
+  darkMode: "class",
+  plugins: [animate],
+} satisfies Config;

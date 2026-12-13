@@ -13,7 +13,7 @@ describe('Footer Component', () => {
   it('renders social media links', () => {
     expect(screen.getByRole('link', { name: /instagram/i })).toHaveAttribute(
       'href',
-      'https://www.instagram.com/cotton_shwab_?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=='
+      'https://www.instagram.com/cotton_shwab_/'
     );
     expect(screen.getByRole('link', { name: /github/i })).toHaveAttribute(
       'href',

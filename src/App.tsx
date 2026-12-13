@@ -35,7 +35,7 @@ function Page() {
 
 export default function App() {
   return (
-    <BrowserRouter future={{ v7_startTransition: true }}>
+    <BrowserRouter>
       <NavBar />
       <Suspense fallback={<div role="status" className="pt-32 text-center text-white">Loading…</div>}>
         <Page />

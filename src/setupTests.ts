@@ -1,4 +1,8 @@
 import "@testing-library/jest-dom";
+import { TextDecoder, TextEncoder } from "util";
+
+// React Router 7 needs these Web APIs, which jsdom does not provide.
+Object.assign(globalThis, { TextEncoder, TextDecoder });
 
 class ObserverStub {
   observe() {}

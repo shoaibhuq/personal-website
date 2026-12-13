@@ -1,7 +1,7 @@
 const navigation = [
   {
     name: "Instagram",
-    href: "https://www.instagram.com/cotton_shwab_?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==",
+    href: "https://www.instagram.com/cotton_shwab_/",
     icon: (props: React.SVGProps<SVGSVGElement>) => (
       <svg fill="currentColor" viewBox="0 0 24 24" {...props}>
         <path
