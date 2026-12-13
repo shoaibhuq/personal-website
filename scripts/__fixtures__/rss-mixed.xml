@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Test data only: invented headlines for scripts/world-mood-test.mjs. -->
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Fixture Mixed Desk</title>
+    <link>https://news.example.com/mixed</link>
+    <description>Invented sample feed</description>
+    <item>
+      <title>Missile strikes hit fuel depot near port city</title>
+      <description>Duplicate of a world fixture item.</description>
+      <pubDate>Mon, 07 Dec 2026 06:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>  Floods displace   thousands in river delta.  </title>
+      <description>Duplicate with different spacing and punctuation.</description>
+      <pubDate>Tue, 08 Dec 2026 17:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Typhoon makes landfall, forcing evacuations</title>
+      <description>Ferries were suspended along the coast.</description>
+      <pubDate>Sun, 13 Dec 2026 03:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Opposition leader arrested as crackdown widens</title>
+      <description>Supporters gathered outside the court.</description>
+      <pubDate>Sat, 12 Dec 2026 03:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Landslide victory for incumbent in regional poll</title>
+      <description>Turnout was the highest in a decade.</description>
+      <pubDate>Fri, 11 Dec 2026 03:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Drought threatens harvest across the plains</title>
+      <description>Farmers have asked for emergency support.</description>
+      <pubDate>Thu, 10 Dec 2026 03:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Peace deal signed after years of negotiation</title>
+      <description>The agreement takes effect in January.</description>
+      <pubDate>Wed, 09 Dec 2026 03:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Researchers unveil new telescope images</title>
+      <description>The pictures show a distant star-forming region.</description>
+      <pubDate>Tue, 08 Dec 2026 03:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Museum reopens after renovation</title>
+      <description>Visitors queued from early morning.</description>
+      <pubDate>Mon, 07 Dec 2026 03:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Cyclone warning issued for eastern coast</title>
+      <description>This item is dated with dc:date only.</description>
+      <dc:date>2026-12-09T12:00:00Z</dc:date>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Test data only: invented headlines for scripts/world-mood-test.mjs. -->
+<rss version="2.0">
+  <channel>
+    <title>Fixture Business Desk</title>
+    <link>https://news.example.com/business</link>
+    <description>Invented sample feed</description>
+    <item>
+      <title>Oil prices climb as Strait of Hormuz tanker traffic slows</title>
+      <description>Brent crude rose for a fourth day.</description>
+      <link>https://news.example.com/business/fixture-0101</link>
+      <pubDate>Sun, 13 Dec 2026 06:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Central bank signals rate cut as inflation eases</title>
+      <description>Policymakers said price growth slowed in November.</description>
+      <pubDate>Sat, 12 Dec 2026 06:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Stocks fall for third session on recession fears</title>
+      <description>Investors moved into government bonds.</description>
+      <pubDate>Fri, 11 Dec 2026 06:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Retailer announces 2,000 layoffs amid weak demand</title>
+      <description>The company will close twelve stores.</description>
+      <pubDate>Thu, 10 Dec 2026 06:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>New tariffs on steel imports take effect</title>
+      <description>Manufacturers expect higher costs next year.</description>
+      <pubDate>Wed, 09 Dec 2026 06:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Fuel prices push cost of living higher</title>
+      <description>Households are spending more on heating.</description>
+      <pubDate>Tue, 08 Dec 2026 06:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Factory output rebounds in November</title>
+      <description>Orders picked up after a slow autumn.</description>
+      <pubDate>Mon, 07 Dec 2026 06:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Shipping insurers raise premiums after Red Sea incidents</title>
+      <description>Cargo owners face higher costs.</description>
+      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Government debt hits record as deficit widens</title>
+      <description>The finance ministry revised its forecasts.</description>
+      <pubDate>Sat, 12 Dec 2026 12:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Markets tumble as energy prices spike</title>
+      <description>The main index closed lower for the week.</description>
+      <pubDate>Fri, 11 Dec 2026 12:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Airline reports supply chain disruption to spare parts</title>
+      <description>Some flights were cancelled.</description>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Trade war fears weigh on exporters</title>
+      <description>Shipments to two major partners slowed.</description>
+      <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Jobless claims rise for fourth week</title>
+      <description>Economists had expected a small fall.</description>
+      <pubDate>Tue, 08 Dec 2026 12:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Sanctions on Iranian oil exports tightened</title>
+      <description>Buyers are looking for other suppliers.</description>
+      <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Consumer confidence improves slightly</title>
+      <description>A monthly survey showed a small rise.</description>
+      <pubDate>Sun, 13 Dec 2026 18:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Merger deal reached between two regional banks</title>
+      <description>Shareholders will vote in the spring.</description>
+      <pubDate>Sat, 12 Dec 2026 18:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Quarterly results roundup</title>
+      <description>This item is outside the eight-day window.</description>
+      <pubDate>Mon, 23 Nov 2026 06:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>
