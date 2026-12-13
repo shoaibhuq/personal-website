@@ -4,7 +4,7 @@ import { render, screen } from "@testing-library/react";
 import HomePage from "../HomePage";
 
 // Mock the child components
-jest.mock("../../ui/LiquidEther", () => () => null);
+jest.mock("../../ui/TravelMap", () => () => <div data-testid="travel" />);
 jest.mock("../AboutMe", () => () => (
   <div data-testid="about-me">AboutMe Component</div>
 ));
@@ -23,6 +23,7 @@ describe("HomePage", () => {
   test("renders all main sections", () => {
     expect(screen.getByTestId("about-me")).toBeInTheDocument();
     expect(screen.getByTestId("projects")).toBeInTheDocument();
+    expect(screen.getByTestId("travel")).toBeInTheDocument();
     expect(screen.getByTestId("footer")).toBeInTheDocument();
   });
 

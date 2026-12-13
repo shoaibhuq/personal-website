@@ -1,19 +1,13 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import Projects from "../Projects";
 
-// The animated stack is separate from the accessible project grid.
-jest.mock("../../ui/ScrollStack", () => ({
-  __esModule: true,
-  default: () => null,
-  ScrollStackItem: () => null,
-}));
-
 describe("Project views", () => {
   beforeEach(() => { render(<Projects />); });
 
   it("links the projects anchor to the complete grid", () => {
-    const grid = document.getElementById("projects-all")!;
-    expect(within(grid).getByText("All projects")).toBeInTheDocument();
+    const grid = document.getElementById("projects")!;
+    expect(document.getElementById("projects-all")).toBeInTheDocument();
+    expect(within(grid).getByText("Projects")).toBeInTheDocument();
     const cards = within(grid).getAllByRole("listitem");
     expect(cards.length).toBeGreaterThan(0);
     for (const card of cards) {

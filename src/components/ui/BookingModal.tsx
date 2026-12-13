@@ -71,30 +71,19 @@ export default function BookingModal({ open, onClose }: BookingModalProps) {
             <Dialog.Panel
               className="
                 relative flex flex-col w-full
-                h-[94vh] sm:h-auto sm:max-h-[92vh]
+                h-[94vh] sm:h-[88vh] sm:max-h-[92vh]
                 sm:max-w-6xl
-                bg-gradient-to-br from-neutral-950 via-neutral-950 to-purple-950/40
-                rounded-t-3xl sm:rounded-3xl
+                bg-neutral-900                rounded-t-3xl sm:rounded-3xl
                 border-t sm:border border-white/10
-                shadow-2xl shadow-purple-900/40
+                shadow-2xl shadow-neutral-900/40
                 overflow-hidden
                 pb-[env(safe-area-inset-bottom)]
               "
             >
-              {/* Ambient gradient blobs */}
-              <div
-                aria-hidden
-                className="pointer-events-none absolute -top-24 -left-24 h-64 w-64 rounded-full bg-purple-600/20 blur-3xl"
-              />
-              <div
-                aria-hidden
-                className="pointer-events-none absolute -bottom-24 right-0 h-72 w-72 rounded-full bg-pink-500/15 blur-3xl"
-              />
-
               {/* Header */}
               <div className="relative flex items-center justify-between gap-3 px-5 sm:px-8 py-4 border-b border-white/10 bg-black/40 backdrop-blur-md sticky top-0 z-20">
                 <div className="min-w-0 flex items-center gap-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-purple-500 to-pink-500 shadow-lg shadow-purple-900/40">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-neutral-900 shadow-lg shadow-neutral-900/40">
                     <CameraIcon className="h-5 w-5 text-white" />
                   </span>
                   <div className="min-w-0">
@@ -131,20 +120,9 @@ export default function BookingModal({ open, onClose }: BookingModalProps) {
               {/* Body */}
               <div className="relative flex-1 min-h-0 flex flex-col lg:flex-row overflow-y-auto lg:overflow-hidden">
                 {/* Decorative info sidebar (desktop only) */}
-                <aside className="hidden lg:flex lg:w-72 xl:w-80 shrink-0 flex-col gap-5 p-6 xl:p-8 border-r border-white/10 bg-gradient-to-b from-purple-950/30 via-transparent to-pink-950/20 relative z-10">
+                <aside className="hidden lg:flex lg:w-72 xl:w-80 shrink-0 flex-col gap-5 p-6 xl:p-8 border-r border-white/10 bg-neutral-900 relative z-10">
                   <div>
-                    <span className="inline-flex items-center gap-2 rounded-full border border-purple-400/30 bg-purple-500/10 px-3 py-1 text-xs font-semibold text-purple-200">
-                      <span className="h-1.5 w-1.5 rounded-full bg-purple-300 animate-pulse" />
-                      Photography session
-                    </span>
-                    <h3 className="mt-4 text-2xl xl:text-3xl font-bold bg-gradient-to-br from-white via-purple-200 to-pink-300 bg-clip-text text-transparent leading-tight">
-                      Let's capture something unforgettable.
-                    </h3>
-                    <p className="mt-3 text-sm text-gray-300/90 leading-relaxed">
-                      Pick a slot and I'll take it from there. Sessions are
-                      fully personalized — just show up and I'll handle the
-                      rest.
-                    </p>
+                    <h3 className="text-xl font-semibold text-white">Session details</h3>
                   </div>
 
                   <ul className="space-y-3">
@@ -153,8 +131,8 @@ export default function BookingModal({ open, onClose }: BookingModalProps) {
                         key={h.title}
                         className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-3"
                       >
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-purple-500/20 to-pink-500/20 border border-white/10">
-                          <h.icon className="h-4 w-4 text-purple-200" />
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-neutral-900 border border-white/10">
+                          <h.icon className="h-4 w-4 text-neutral-200" />
                         </span>
                         <div>
                           <p className="text-sm font-semibold text-white">
@@ -184,9 +162,9 @@ export default function BookingModal({ open, onClose }: BookingModalProps) {
                   {!iframeLoaded && (
                     <div className="absolute inset-0 flex flex-col items-center justify-center bg-white z-10">
                       <div className="flex items-center gap-3">
-                        <span className="h-3 w-3 rounded-full bg-purple-500 animate-bounce [animation-delay:-0.3s]" />
-                        <span className="h-3 w-3 rounded-full bg-pink-500 animate-bounce [animation-delay:-0.15s]" />
-                        <span className="h-3 w-3 rounded-full bg-rose-500 animate-bounce" />
+                        <span className="h-3 w-3 rounded-full bg-neutral-500 animate-bounce [animation-delay:-0.3s]" />
+                        <span className="h-3 w-3 rounded-full bg-neutral-500 animate-bounce [animation-delay:-0.15s]" />
+                        <span className="h-3 w-3 rounded-full bg-neutral-500 animate-bounce" />
                       </div>
                       <p className="mt-4 text-sm text-gray-500">
                         Loading available times…

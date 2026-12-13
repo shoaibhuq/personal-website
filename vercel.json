@@ -1,1 +1,1 @@
-{"rewrites":[{"source":"/((?!api/).*)","destination":"/"}],"buildCommand":"npm run build && (npx --no-install tsc --noEmit || echo Typecheck-failed) && npm test -- --runInBand --silent"}
+{"rewrites":[{"source":"/((?!api/).*)","destination":"/"}],"buildCommand":"npm run build && npm test -- --runInBand --silent && npx --no-install tsc --noEmit"}
