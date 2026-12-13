@@ -73,7 +73,7 @@ export default function BookingModal({ open, onClose }: BookingModalProps) {
                 relative flex flex-col w-full
                 h-[94vh] sm:h-[88vh] sm:max-h-[92vh]
                 sm:max-w-6xl
-                bg-neutral-900                rounded-t-3xl sm:rounded-3xl
+                bg-neutral-900 rounded-t-3xl sm:rounded-3xl
                 border-t sm:border border-white/10
                 shadow-2xl shadow-neutral-900/40
                 overflow-hidden
@@ -81,17 +81,20 @@ export default function BookingModal({ open, onClose }: BookingModalProps) {
               "
             >
               {/* Header */}
-              <div className="relative flex items-center justify-between gap-3 px-5 sm:px-8 py-4 border-b border-white/10 bg-black/40 backdrop-blur-md sticky top-0 z-20">
+              <div className="flex items-center justify-between gap-3 px-5 sm:px-8 py-4 border-b border-white/10 bg-black/40 backdrop-blur-md sticky top-0 z-20">
                 <div className="min-w-0 flex items-center gap-3">
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-neutral-900 shadow-lg shadow-neutral-900/40">
                     <CameraIcon className="h-5 w-5 text-white" />
                   </span>
                   <div className="min-w-0">
                     <Dialog.Title className="text-base sm:text-xl font-bold text-white truncate">
-                      Book a Photography Session
+                      Book a session
                     </Dialog.Title>
                     <p className="text-xs sm:text-sm text-gray-400 mt-0.5">
-                      Pick a time that works for you
+                      No time available?{" "}
+                      <a className="text-white underline" href="mailto:huq.shoaib@gmail.com?subject=Photography%20session">
+                        Email me
+                      </a>
                     </p>
                   </div>
                 </div>
@@ -120,7 +123,7 @@ export default function BookingModal({ open, onClose }: BookingModalProps) {
               {/* Body */}
               <div className="relative flex-1 min-h-0 flex flex-col lg:flex-row overflow-y-auto lg:overflow-hidden">
                 {/* Decorative info sidebar (desktop only) */}
-                <aside className="hidden lg:flex lg:w-72 xl:w-80 shrink-0 flex-col gap-5 p-6 xl:p-8 border-r border-white/10 bg-neutral-900 relative z-10">
+                <aside className="hidden lg:flex overflow-y-auto lg:w-72 xl:w-80 shrink-0 flex-col gap-5 p-6 xl:p-8 border-r border-white/10 bg-neutral-900 relative z-10">
                   <div>
                     <h3 className="text-xl font-semibold text-white">Session details</h3>
                   </div>

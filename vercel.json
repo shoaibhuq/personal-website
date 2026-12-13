@@ -1,1 +1,4 @@
-{"rewrites":[{"source":"/((?!api/).*)","destination":"/"}],"buildCommand":"npm run build && npm test -- --runInBand --silent && npx --no-install tsc --noEmit"}
+{
+  "buildCommand": "npm run build && npm test -- --runInBand --silent && npx --no-install tsc --noEmit",
+  "rewrites": [{ "source": "/((?!api/).*)", "destination": "/" }]
+}

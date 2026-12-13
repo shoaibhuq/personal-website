@@ -14,7 +14,10 @@ export default function NavBar() {
   const [open, setOpen] = useState(false);
   const { pathname, hash } = useLocation();
   const home = (
-    <Link to="/" onClick={() => setOpen(false)} className="font-semibold text-white">
+    <Link to="/" onClick={() => {
+        setOpen(false);
+        if (pathname === "/" && !hash) window.scrollTo(0, 0);
+      }} className="font-semibold text-white">
       shoaibhuq.com
     </Link>
   );

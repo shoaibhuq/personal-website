@@ -28,7 +28,7 @@ export default function Photography() {
   const step = (by: number) => setCurrent(i => (i + by + photos.length) % photos.length);
   const open = (index: number) => {
     setCurrent(index);
-    viewer.current?.showModal();
+    if (viewer.current && !viewer.current.open) viewer.current.showModal();
   };
   const book = (
     <button className="primary-action" onClick={() => setBooking(true)}>
@@ -67,7 +67,7 @@ export default function Photography() {
         onClick={event => {
           if (event.target === event.currentTarget) viewer.current?.close();
         }}>
-        <img src={`/images/photo${photos[current][0]}.webp`} alt={photos[current][1]} />
+        <img key={current} src={`/images/photo${photos[current][0]}.webp`} alt={photos[current][1]} />
         <div>
           <button onClick={() => step(-1)} aria-label="Previous photo"><ChevronLeft /></button>
           <span aria-live="polite">{current + 1} / {photos.length}</span>

@@ -21,7 +21,7 @@ export default function AboutMe() {
       <div className="portraits">
         <img src="/images/about1.webp" width="680" height="688" alt="Shoaib adjusting his camera" />
         <img src="/images/about5.webp" width="680" height="1020" alt="Shoaib on a lantern-lit street" />
-        <img src="/images/about4.webp" width="680" height="1020" alt="Shoaib looking down at his camera in a bamboo grove" />
+        <img src="/images/about4.webp" width="680" height="1020" alt="Shoaib walking through a bamboo grove" />
       </div>
     </section>
   );
