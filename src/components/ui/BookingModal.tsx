@@ -54,7 +54,7 @@ export default function BookingModal({ open, onClose }: BookingModalProps) {
           leaveFrom="opacity-100"
           leaveTo="opacity-0"
         >
-          <div className="fixed inset-0 bg-black/80 backdrop-blur-md" />
+          <div className="fixed inset-0 bg-paper/50 backdrop-blur-md" />
         </Transition.Child>
 
         {/* Panel wrapper */}
@@ -73,26 +73,26 @@ export default function BookingModal({ open, onClose }: BookingModalProps) {
                 relative flex flex-col w-full
                 h-[94vh] sm:h-[88vh] sm:max-h-[92vh]
                 sm:max-w-6xl
-                bg-neutral-900 rounded-t-3xl sm:rounded-3xl
-                border-t sm:border border-white/10
-                shadow-2xl shadow-neutral-900/40
+                bg-paper/90 backdrop-blur-2xl rounded-t-3xl sm:rounded-3xl
+                border-t sm:border border-ink/10
+                shadow-2xl shadow-ink/20
                 overflow-hidden
                 pb-[env(safe-area-inset-bottom)]
               "
             >
               {/* Header */}
-              <div className="flex items-center justify-between gap-3 px-5 sm:px-8 py-4 border-b border-white/10 bg-black/40 backdrop-blur-md sticky top-0 z-20">
+              <div className="flex items-center justify-between gap-3 px-5 sm:px-8 py-4 border-b border-ink/10 bg-paper/60 backdrop-blur-md sticky top-0 z-20">
                 <div className="min-w-0 flex items-center gap-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-neutral-900 shadow-lg shadow-neutral-900/40">
-                    <CameraIcon className="h-5 w-5 text-white" />
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ink shadow-lg shadow-ink/30">
+                    <CameraIcon className="h-5 w-5 text-paper" />
                   </span>
                   <div className="min-w-0">
-                    <Dialog.Title className="text-base sm:text-xl font-bold text-white truncate">
+                    <Dialog.Title className="text-base sm:text-xl font-semibold text-ink truncate">
                       Book a session
                     </Dialog.Title>
-                    <p className="text-xs sm:text-sm text-gray-400 mt-0.5">
+                    <p className="text-xs sm:text-sm text-ink-soft mt-0.5">
                       No time available?{" "}
-                      <a className="text-white underline" href="mailto:huq.shoaib@gmail.com?subject=Photography%20session">
+                      <a className="text-ink underline decoration-accent" href="mailto:huq.shoaib@gmail.com?subject=Photography%20session">
                         Email me
                       </a>
                     </p>
@@ -103,7 +103,7 @@ export default function BookingModal({ open, onClose }: BookingModalProps) {
                     href={SCHEDULING_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-gray-300 hover:text-white px-3 py-2 rounded-lg hover:bg-white/5 transition-colors"
+                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-ink-soft hover:text-ink px-3 py-2 rounded-lg hover:bg-ink/5 transition-colors"
                     title="Open in new tab"
                   >
                     <ArrowTopRightOnSquareIcon className="h-4 w-4" />
@@ -112,7 +112,7 @@ export default function BookingModal({ open, onClose }: BookingModalProps) {
                   <button
                     type="button"
                     onClick={onClose}
-                    className="inline-flex items-center justify-center h-11 w-11 rounded-full text-gray-300 hover:text-white hover:bg-white/10 transition-colors"
+                    className="inline-flex items-center justify-center h-11 w-11 rounded-full text-ink-soft hover:text-ink hover:bg-ink/10 transition-colors"
                     aria-label="Close booking dialog"
                   >
                     <XMarkIcon className="h-6 w-6" />
@@ -123,25 +123,25 @@ export default function BookingModal({ open, onClose }: BookingModalProps) {
               {/* Body */}
               <div className="relative flex-1 min-h-0 flex flex-col lg:flex-row overflow-y-auto lg:overflow-hidden">
                 {/* Decorative info sidebar (desktop only) */}
-                <aside className="hidden lg:flex overflow-y-auto lg:w-72 xl:w-80 shrink-0 flex-col gap-5 p-6 xl:p-8 border-r border-white/10 bg-neutral-900 relative z-10">
+                <aside className="hidden lg:flex overflow-y-auto lg:w-72 xl:w-80 shrink-0 flex-col gap-5 p-6 xl:p-8 border-r border-ink/10 bg-paper/40 relative z-10">
                   <div>
-                    <h3 className="text-xl font-semibold text-white">Session details</h3>
+                    <h3 className="text-xl font-semibold text-ink">Session details</h3>
                   </div>
 
                   <ul className="space-y-3">
                     {sessionHighlights.map((h) => (
                       <li
                         key={h.title}
-                        className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-3"
+                        className="flex items-start gap-3 rounded-xl border border-ink/10 bg-paper/60 p-3"
                       >
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-neutral-900 border border-white/10">
-                          <h.icon className="h-4 w-4 text-neutral-200" />
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-paper border border-ink/10">
+                          <h.icon className="h-4 w-4 text-accent" />
                         </span>
                         <div>
-                          <p className="text-sm font-semibold text-white">
+                          <p className="text-sm font-semibold text-ink">
                             {h.title}
                           </p>
-                          <p className="text-xs text-gray-400 mt-0.5 leading-relaxed">
+                          <p className="text-xs text-ink-soft mt-0.5 leading-relaxed">
                             {h.description}
                           </p>
                         </div>
@@ -149,11 +149,11 @@ export default function BookingModal({ open, onClose }: BookingModalProps) {
                     ))}
                   </ul>
 
-                  <div className="mt-auto pt-4 border-t border-white/10">
-                    <p className="text-[11px] uppercase tracking-widest text-gray-500 mb-2">
+                  <div className="mt-auto pt-4 border-t border-ink/10">
+                    <p className="text-[11px] uppercase tracking-widest text-ink-soft mb-2">
                       Scheduling powered by
                     </p>
-                    <p className="text-sm font-medium text-gray-300">
+                    <p className="text-sm font-medium text-ink">
                       Google Calendar
                     </p>
                   </div>
@@ -165,9 +165,9 @@ export default function BookingModal({ open, onClose }: BookingModalProps) {
                   {!iframeLoaded && (
                     <div className="absolute inset-0 flex flex-col items-center justify-center bg-white z-10">
                       <div className="flex items-center gap-3">
-                        <span className="h-3 w-3 rounded-full bg-neutral-500 animate-bounce [animation-delay:-0.3s]" />
-                        <span className="h-3 w-3 rounded-full bg-neutral-500 animate-bounce [animation-delay:-0.15s]" />
-                        <span className="h-3 w-3 rounded-full bg-neutral-500 animate-bounce" />
+                        <span className="h-3 w-3 rounded-full bg-accent/70 animate-bounce [animation-delay:-0.3s]" />
+                        <span className="h-3 w-3 rounded-full bg-accent/70 animate-bounce [animation-delay:-0.15s]" />
+                        <span className="h-3 w-3 rounded-full bg-accent/70 animate-bounce" />
                       </div>
                       <p className="mt-4 text-sm text-gray-500">
                         Loading available times…

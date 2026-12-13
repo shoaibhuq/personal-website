@@ -4,7 +4,8 @@ export default function AboutMe() {
   return (
     <section id="about" className="intro">
       <div>
-        <h1>Hi, I’m Shoaib 👋🏽</h1>
+        <p className="eyebrow">Engineer · Photographer · Dallas</p>
+        <h1>Hi, I’m <em>Shoaib</em> <span aria-hidden="true">👋🏽</span></h1>
         <p>
           I’m a software engineer based in Dallas. I studied computer science at
           UT Dallas and build web and mobile apps, including Routora, which

@@ -5,7 +5,7 @@ import Footer from "../Footer";
 
 export default function HomePage() {
   return (
-    <div className="bg-black min-h-screen">
+    <div className="min-h-screen">
       <main className="page-width">
         <AboutMe />
         <Projects />

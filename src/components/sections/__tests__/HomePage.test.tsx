@@ -33,6 +33,6 @@ describe("HomePage", () => {
 
     expect(mainElement).toContainElement(screen.getByTestId("projects"));
     expect(mainElement).not.toContainElement(footerElement);
-    expect(mainElement.closest(".bg-black")).toHaveClass("min-h-screen");
+    expect(mainElement.parentElement).toHaveClass("min-h-screen");
   });
 });

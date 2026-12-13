@@ -39,7 +39,7 @@ export default function Footer() {
               href={item.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-gray-400 hover:text-gray-200"
+              className="text-ink-soft transition-colors hover:text-accent"
             >
               <span className="sr-only">{item.name}</span>
               <item.icon className="h-6 w-6" aria-hidden="true" />
@@ -47,7 +47,7 @@ export default function Footer() {
           ))}
         </div>
         <div className="mt-8 md:order-1 md:mt-0">
-          <p className="text-center text-xs leading-5 text-gray-500">
+          <p className="text-center text-xs leading-5 text-ink-soft">
             © {new Date().getFullYear()} Shoaib Huq - Built with Love ❤️.
           </p>
         </div>

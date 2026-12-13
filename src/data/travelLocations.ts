@@ -1,6 +1,8 @@
 // Public destinations only. Coordinates are approximate city or park centers.
 export type Place = readonly [city: string, country: string, longitude: number, latitude: number];
 
+export const home: Place = ["Dallas", "United States", -96.8, 32.78];
+
 export const places: Place[] = [
   ["Tokyo", "Japan", 139.69, 35.68],
   ["Kyoto", "Japan", 135.77, 35.01],
@@ -41,9 +43,44 @@ export const places: Place[] = [
   ["New York", "United States", -74.01, 40.71],
 ];
 
-export function position([, , longitude, latitude]: Place) {
+/** Size of the map in SVG units: 5 units per degree, 240° × 120°. */
+export const MAP_WIDTH = 1200;
+export const MAP_HEIGHT = 600;
+
+export type Point = { x: number; y: number };
+
+/**
+ * Pacific-centred equirectangular projection into map units: longitudes run
+ * from 76°E at x = 0 across the date line to 44°W at x = 1200, latitudes from
+ * 85°N at y = 0 to 35°S at y = 600. Must match scripts/generate-world-map.mjs.
+ */
+export function project([, , longitude, latitude]: Place): Point {
   return {
-    left: ((longitude + 360 - 76) % 360) / 240 * 100 + "%",
-    top: (85 - latitude) / 120 * 100 + "%",
+    x: ((longitude + 360 - 76) % 360) * 5,
+    y: (85 - latitude) * 5,
   };
 }
+
+/** The same projection as percentages of the map, for CSS positioning. */
+export function position(place: Place) {
+  const { x, y } = project(place);
+  return { left: (x / MAP_WIDTH) * 100 + "%", top: (y / MAP_HEIGHT) * 100 + "%" };
+}
+
+/** Great-circle distance in kilometres. */
+export function distanceKm(a: Place, b: Place) {
+  const radians = Math.PI / 180;
+  const dLat = (b[3] - a[3]) * radians;
+  const dLon = (b[2] - a[2]) * radians;
+  const h = Math.sin(dLat / 2) ** 2 +
+    Math.cos(a[3] * radians) * Math.cos(b[3] * radians) * Math.sin(dLon / 2) ** 2;
+  return 2 * 6371 * Math.asin(Math.min(1, Math.sqrt(h)));
+}
+
+/** Countries with how many places were visited in each, most first. */
+export const countries = Object.entries(
+  places.reduce<Record<string, number>>((counts, [, country]) => {
+    counts[country] = (counts[country] ?? 0) + 1;
+    return counts;
+  }, {}),
+).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));

@@ -10,7 +10,8 @@ class ObserverStub {
   disconnect() {}
 }
 
-Object.assign(window, {
+// Node-environment suites (the API functions) have no DOM to stub.
+if (typeof window !== "undefined") Object.assign(window, {
   IntersectionObserver: ObserverStub,
   ResizeObserver: ObserverStub,
   matchMedia: (media: string) => ({
@@ -18,4 +19,4 @@ Object.assign(window, {
     addEventListener() {}, removeEventListener() {},
   }),
 });
-Element.prototype.scrollIntoView = jest.fn();
+if (typeof Element !== "undefined") Element.prototype.scrollIntoView = jest.fn();

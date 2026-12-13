@@ -26,10 +26,11 @@ describe('Footer Component', () => {
     expect(screen.getByRole('link', { name: /github/i })).toBeInTheDocument();
   });
 
-  it('has correct aria-labels for social links', () => {
+  it('gives every social link an accessible name and theme colour', () => {
     const socialLinks = screen.getAllByRole('link');
     socialLinks.forEach(link => {
-      expect(link).toHaveAttribute('class', expect.stringContaining('text-gray-400'));
+      expect(link).toHaveAccessibleName();
+      expect(link).toHaveClass('text-ink-soft');
     });
   });
 });

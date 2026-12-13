@@ -3,6 +3,8 @@ import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import NavBar from "./components/NavBar";
 import NotFound from "./components/sections/NotFound";
+import AtmosphereProvider from "./atmosphere/AtmosphereProvider";
+import AtmospherePanel from "./atmosphere/AtmospherePanel";
 
 const Photography = lazy(() => import("./components/sections/Photography"));
 const Contact = lazy(() => import("./components/sections/Contact"));
@@ -35,12 +37,15 @@ function Page() {
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <NavBar />
-      <Suspense fallback={<div role="status" className="pt-32 text-center text-white">Loading…</div>}>
-        <Page />
-      </Suspense>
-      <SpeedInsights />
-    </BrowserRouter>
+    <AtmosphereProvider>
+      <BrowserRouter>
+        <NavBar />
+        <Suspense fallback={<div role="status" className="pt-40 text-center text-ink-soft">Loading…</div>}>
+          <Page />
+        </Suspense>
+        <AtmospherePanel />
+        <SpeedInsights />
+      </BrowserRouter>
+    </AtmosphereProvider>
   );
 }
