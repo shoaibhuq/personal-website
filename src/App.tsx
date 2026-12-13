@@ -1,62 +1,46 @@
-// Components
-import HomePage from "./components/sections/HomePage";
-import NavBar from "./components/NavBar";
-import Photography from "./components/sections/Photography";
-import Contact from "./components/sections/Contact";
-import NotFound from "./components/sections/NotFound";
-import TrashToss from "./components/ui/TrashToss";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { lazy, Suspense, useLayoutEffect } from "react";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { SpeedInsights } from "@vercel/speed-insights/react";
+import NavBar from "./components/NavBar";
+import NotFound from "./components/sections/NotFound";
 
-import "./index.css";
-import { createBrowserRouter, RouterProvider } from "react-router-dom";
+const Photography = lazy(() => import("./components/sections/Photography"));
+const Contact = lazy(() => import("./components/sections/Contact"));
+const HomePage = lazy(() => import("./components/sections/HomePage"));
 
-const router = createBrowserRouter([
-  {
-    path: "/",
-    element: <App />,
-    errorElement: <NotFound />,
-  },
-  {
-    path: "/photography",
-    element: <Photography />,
-    errorElement: <NotFound />,
-  },
-  {
-    path: "/contact",
-    element: <Contact />,
-    errorElement: <NotFound />,
-  },
-]);
-
-// const host = window.location.hostname;
-// const subdomain = host.split(".")[0];
-
-// if (
-//   (subdomain === "photo" || subdomain === "photography") &&
-//   window.location.pathname !== "/photography"
-// ) {
-//   window.location.pathname = "/photography";
-// }
-
-function App() {
+function Page() {
+  const { pathname, hash } = useLocation();
+  useLayoutEffect(() => {
+    const target = hash && document.getElementById(hash.slice(1));
+    if (target) target.scrollIntoView();
+    else window.scrollTo(0, 0);
+    const titles: Record<string, string> = {
+      "/": "Shoaib Huq",
+      "/photography": "Photography | Shoaib Huq",
+      "/contact": "Contact | Shoaib Huq",
+    };
+    document.title = titles[pathname.replace(/\/$/, "") || "/"] ?? "Page not found | Shoaib Huq";
+  }, [pathname, hash]);
   return (
-    <>
-      <BrowserRouter>
-        <header className="fixed inset-x-0 top-0 z-50">
-          <NavBar />
-        </header>
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/photography" element={<Photography />} />
-          <Route path="/contact" element={<Contact />} />
-        </Routes>
-        {/* Trash Toss mini-game — fixed bottom bar, visible on every route */}
-        <TrashToss />
-      </BrowserRouter>
-      <SpeedInsights />
-    </>
+    <div key={pathname} className="page-enter">
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/photography" element={<Photography />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </div>
   );
 }
 
-export default App;
+export default function App() {
+  return (
+    <BrowserRouter future={{ v7_startTransition: true }}>
+      <NavBar />
+      <Suspense fallback={<div role="status" className="pt-32 text-center text-white">Loading…</div>}>
+        <Page />
+      </Suspense>
+      <SpeedInsights />
+    </BrowserRouter>
+  );
+}

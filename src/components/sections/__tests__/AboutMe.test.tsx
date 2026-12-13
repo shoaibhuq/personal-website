@@ -1,45 +1,66 @@
-import React from "react";
-import { render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
 import AboutMe from "../AboutMe";
+import TravelMap from "../../ui/TravelMap";
+import { places, position } from "../../../data/travelLocations";
 
-// Mock framer-motion to avoid animation-related issues in tests
-jest.mock("framer-motion", () => ({
-  motion: {
-    div: ({ children, ...props }: any) => <div {...props}>{children}</div>,
-  },
-}));
+test("links to the project grid and photography page", () => {
+  render(<MemoryRouter><AboutMe /></MemoryRouter>);
+  expect(document.getElementById("about")).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "See my work" })).toHaveAttribute("href", "#projects-all");
+  expect(screen.getByRole("link", { name: "View photography" })).toHaveAttribute("href", "/photography");
+});
 
-describe("AboutMe", () => {
-  beforeEach(() => {
-    render(<AboutMe />);
-  });
+test("every public destination has a name, country and point inside the map", () => {
+  expect(new Set(places.map(place => place[0])).size).toBe(places.length);
+  for (const place of places) {
+    expect(place).toHaveLength(4);
+    for (const value of Object.values(position(place))) {
+      expect(parseFloat(value)).toBeGreaterThan(0);
+      expect(parseFloat(value)).toBeLessThan(100);
+    }
+  }
+});
 
-  test("renders with correct id for navigation", () => {
-    const aboutSection = document.getElementById("about");
-    expect(aboutSection).toBeInTheDocument();
-  });
+test("the tour wraps, pauses on selection and resumes on request", () => {
+  render(<TravelMap />);
+  const menu = screen.getByRole("combobox");
+  expect(screen.getAllByRole("option")).toHaveLength(places.length);
+  fireEvent.click(screen.getByRole("button", { name: "Previous place" }));
+  expect(menu).toHaveValue(String(places.length - 1));
+  fireEvent.click(screen.getByRole("button", { name: "Next place" }));
+  expect(menu).toHaveValue("0");
+  fireEvent.change(menu, {target: { value: "1" }});
+  expect(menu).toHaveValue("1");
+  fireEvent.click(screen.getByRole("button", { name: "Play tour" }));
+  expect(screen.getByRole("button", { name: "Pause tour" })).toBeInTheDocument();
+});
 
-  test("renders background pattern SVG", () => {
-    const svgPattern = document.querySelector("pattern");
-    expect(svgPattern).toBeInTheDocument();
-    expect(svgPattern).toHaveAttribute(
-      "id",
-      "1f932ae7-37de-4c0a-a8b0-a6e3b4d44b84"
-    );
-  });
-
-  test("has proper styling classes", () => {
-    const container = document.getElementById("about");
-    expect(container).toHaveClass("relative", "isolate");
-  });
-
-  test("renders background decorative elements", () => {
-    const decorativeSvg = screen.getByRole("presentation");
-    expect(decorativeSvg).toHaveClass(
-      "absolute",
-      "inset-x-0",
-      "top-0",
-      "-z-10"
-    );
-  });
+test("the destination tour advances onscreen and stops when paused", () => {
+  jest.useFakeTimers();
+  const original = window.IntersectionObserver;
+  let change: (visible: boolean) => void = () => {};
+  window.IntersectionObserver = class extends original {
+    constructor(callback: IntersectionObserverCallback) {
+      super(callback);
+      change = visible => callback([{isIntersecting: visible} as IntersectionObserverEntry], this);
+    }
+  };
+  try {
+    render(<TravelMap />);
+    const menu = screen.getByRole("combobox");
+    act(() => change(true));
+    act(() => { jest.advanceTimersByTime(3000); });
+    expect(menu).toHaveValue("1");
+    act(() => change(false));
+    act(() => { jest.advanceTimersByTime(3000); });
+    expect(menu).toHaveValue("1");
+    act(() => change(true));
+    fireEvent.click(screen.getByRole("button", { name: "Pause tour" }));
+    act(() => { jest.advanceTimersByTime(3000); });
+    expect(menu).toHaveValue("1");
+  } finally {
+    window.IntersectionObserver = original;
+    jest.useRealTimers();
+  }
 });

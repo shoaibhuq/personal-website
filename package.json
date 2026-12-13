@@ -2,6 +2,9 @@
   "name": "shoaib-personal-website",
   "private": true,
   "version": "0.0.0",
+  "engines": {
+    "node": "24.x"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -28,15 +31,15 @@
     "react-dom": "^18.3.1",
     "react-google-recaptcha": "^3.1.0",
     "react-google-recaptcha-v3": "^1.11.0",
-    "react-router-dom": "^6.29.0",
+    "react-router-dom": "^6.30.4",
     "react-simple-maps": "^3.0.0",
     "tailwind-merge": "^2.6.1",
     "tailwindcss-animate": "^1.0.7",
     "three": "^0.183.2",
-    "undici": "^7.2.1"
+    "undici": "^7.28.0"
   },
   "devDependencies": {
-    "@babel/core": "^7.26.0",
+    "@babel/core": "^7.29.6",
     "@babel/generator": "^7.26.3",
     "@babel/parser": "^7.26.3",
     "@babel/preset-typescript": "^7.26.0",

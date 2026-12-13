@@ -1,213 +1,49 @@
-export type TravelStatus = "past" | "upcoming";
-export type TravelSourceType = "hotel" | "flight";
+// Public destinations only. Coordinates are approximate city or park centers.
+export type Place = readonly [city: string, country: string, longitude: number, latitude: number];
 
-export interface TravelLocation {
-  label: string;
-  city: string;
-  region: string | null;
-  country: string;
-  status: TravelStatus;
-  sourceType: TravelSourceType;
-  sourceName: string;
-  checkIn?: string;
-  checkOut?: string;
-  departDate?: string;
-  returnDate?: string;
-  route?: string;
-  /** [longitude, latitude] — GeoJSON order */
-  coordinates: [number, number];
-}
-
-export const travelLocations: TravelLocation[] = [
-  {
-    label: "Houston, TX, USA",
-    city: "Houston",
-    region: "Texas",
-    country: "USA",
-    status: "past",
-    sourceType: "hotel",
-    sourceName: "SpringHill Suites Houston Medical Center/NRG Park",
-    checkIn: "2025-08-08",
-    checkOut: "2025-08-10",
-    coordinates: [-95.3698, 29.7604],
-  },
-  {
-    label: "Busan, South Korea",
-    city: "Busan",
-    region: null,
-    country: "South Korea",
-    status: "past",
-    sourceType: "hotel",
-    sourceName: "Travel Light Hostel",
-    checkIn: "2025-07-10",
-    checkOut: "2025-07-11",
-    coordinates: [129.0756, 35.1796],
-  },
-  {
-    label: "Seoul, South Korea",
-    city: "Seoul",
-    region: null,
-    country: "South Korea",
-    status: "past",
-    sourceType: "hotel",
-    sourceName: "Namsan Guesthouse",
-    checkIn: "2025-07-11",
-    checkOut: "2025-07-16",
-    coordinates: [126.978, 37.5665],
-  },
-  {
-    label: "Osaka, Japan",
-    city: "Osaka",
-    region: "Osaka Prefecture",
-    country: "Japan",
-    status: "past",
-    sourceType: "hotel",
-    sourceName: "Hostel Q",
-    checkIn: "2025-07-16",
-    checkOut: "2025-07-20",
-    coordinates: [135.5023, 34.6937],
-  },
-  {
-    label: "Kyoto, Japan",
-    city: "Kyoto",
-    region: "Kyoto Prefecture",
-    country: "Japan",
-    status: "past",
-    sourceType: "hotel",
-    sourceName: "Piece Hostel Sanjo",
-    checkIn: "2025-07-20",
-    checkOut: "2025-07-25",
-    coordinates: [135.7681, 35.0116],
-  },
-  {
-    label: "Tokyo, Japan",
-    city: "Tokyo",
-    region: "Tokyo",
-    country: "Japan",
-    status: "past",
-    sourceType: "hotel",
-    sourceName: "Hotel Plus Hostel TOKYO ASAKUSA 1",
-    checkIn: "2025-07-25",
-    checkOut: "2025-07-29",
-    coordinates: [139.6917, 35.6895],
-  },
-  {
-    label: "Newark, NJ, USA",
-    city: "Newark",
-    region: "New Jersey",
-    country: "USA",
-    status: "past",
-    sourceType: "flight",
-    sourceName: "Spirit Airlines",
-    departDate: "2026-01-22",
-    returnDate: "2026-01-25",
-    route: "DFW ↔ EWR",
-    coordinates: [-74.1724, 40.7357],
-  },
-  {
-    label: "Mexico City, Mexico",
-    city: "Mexico City",
-    region: null,
-    country: "Mexico",
-    status: "past",
-    sourceType: "hotel",
-    sourceName: "Casa Carmelia La Condesa",
-    checkIn: "2026-02-11",
-    checkOut: "2026-02-17",
-    coordinates: [-99.1332, 19.4326],
-  },
-  {
-    label: "Fort Lauderdale, FL, USA",
-    city: "Fort Lauderdale",
-    region: "Florida",
-    country: "USA",
-    status: "past",
-    sourceType: "flight",
-    sourceName: "Spirit Airlines",
-    departDate: "2026-03-26",
-    returnDate: "2026-03-30",
-    route: "DFW ↔ FLL",
-    coordinates: [-80.1373, 26.1224],
-  },
-  {
-    label: "Dania Beach, FL, USA",
-    city: "Dania Beach",
-    region: "Florida",
-    country: "USA",
-    status: "past",
-    sourceType: "hotel",
-    sourceName: "Wyndham Garden Ft Lauderdale Airport & Cruise Port",
-    checkIn: "2026-03-30",
-    checkOut: "2026-03-31",
-    coordinates: [-80.1439, 26.0526],
-  },
-  {
-    label: "Las Vegas, NV, USA",
-    city: "Las Vegas",
-    region: "Nevada",
-    country: "USA",
-    status: "upcoming",
-    sourceType: "hotel",
-    sourceName: "SAHARA Las Vegas",
-    checkIn: "2026-05-21",
-    checkOut: "2026-05-22",
-    coordinates: [-115.1398, 36.1699],
-  },
-  {
-    label: "St. George, UT, USA",
-    city: "St. George",
-    region: "Utah",
-    country: "USA",
-    status: "upcoming",
-    sourceType: "hotel",
-    sourceName: "St. George Inn and Suites",
-    checkIn: "2026-05-22",
-    checkOut: "2026-05-24",
-    coordinates: [-113.5684, 37.0965],
-  },
+export const places: Place[] = [
+  ["Tokyo", "Japan", 139.69, 35.68],
+  ["Kyoto", "Japan", 135.77, 35.01],
+  ["Osaka", "Japan", 135.5, 34.69],
+  ["Busan", "South Korea", 129.08, 35.18],
+  ["Seoul", "South Korea", 126.98, 37.57],
+  ["Hanoi", "Vietnam", 105.85, 21.03],
+  ["Bangkok", "Thailand", 100.5, 13.76],
+  ["Koh Samui", "Thailand", 100, 9.51],
+  ["Bali", "Indonesia", 115.19, -8.41],
+  ["Fairbanks", "United States", -147.72, 64.84],
+  ["Seattle", "United States", -122.33, 47.61],
+  ["Marblemount", "United States", -121.45, 48.53],
+  ["Port Angeles", "United States", -123.43, 48.12],
+  ["Aberdeen", "United States", -123.82, 46.98],
+  ["Portland", "United States", -122.68, 45.52],
+  ["Los Angeles", "United States", -118.24, 34.05],
+  ["Long Beach", "United States", -118.19, 33.77],
+  ["Ontario, CA", "United States", -117.65, 34.06],
+  ["Las Vegas", "United States", -115.14, 36.17],
+  ["St. George", "United States", -113.57, 37.1],
+  ["Zion National Park", "United States", -113.03, 37.3],
+  ["Phoenix", "United States", -112.07, 33.45],
+  ["Fredericksburg", "United States", -98.87, 30.27],
+  ["Austin", "United States", -97.74, 30.27],
+  ["Houston", "United States", -95.37, 29.76],
+  ["Monterrey", "Mexico", -100.32, 25.69],
+  ["San Miguel de Allende", "Mexico", -100.74, 20.91],
+  ["Mexico City", "Mexico", -99.13, 19.43],
+  ["Puerto Escondido", "Mexico", -97.07, 15.86],
+  ["Miami", "United States", -80.19, 25.76],
+  ["Dania Beach", "United States", -80.14, 26.05],
+  ["Fort Lauderdale", "United States", -80.14, 26.12],
+  ["Atlanta", "United States", -84.39, 33.75],
+  ["Charlotte", "United States", -80.84, 35.23],
+  ["Chicago", "United States", -87.63, 41.88],
+  ["Newark", "United States", -74.17, 40.74],
+  ["New York", "United States", -74.01, 40.71],
 ];
 
-/** Format a location's date range for display.
- *
- * Upcoming trips are intentionally obscured to month + year only so that
- * exact travel days aren't broadcast publicly while still giving a sense of
- * when the trip is happening.
- */
-export function formatTravelDate(loc: TravelLocation): string {
-  const start = loc.checkIn ?? loc.departDate;
-  const end = loc.checkOut ?? loc.returnDate;
-  if (!start) return "";
-
-  const fmtFull = (iso: string) => {
-    const d = new Date(iso);
-    return d.toLocaleDateString("en-US", {
-      month: "short",
-      day: "numeric",
-      year: "numeric",
-    });
+export function position([, , longitude, latitude]: Place) {
+  return {
+    left: ((longitude + 360 - 76) % 360) / 240 * 100 + "%",
+    top: (85 - latitude) / 120 * 100 + "%",
   };
-
-  const fmtMonth = (iso: string) => {
-    const d = new Date(iso);
-    return d.toLocaleDateString("en-US", {
-      month: "short",
-      year: "numeric",
-    });
-  };
-
-  if (loc.status === "upcoming") {
-    const startMonth = fmtMonth(start);
-    if (end) {
-      const endMonth = fmtMonth(end);
-      if (endMonth !== startMonth) {
-        return `${startMonth} – ${endMonth}`;
-      }
-    }
-    return startMonth;
-  }
-
-  if (end && end !== start) {
-    return `${fmtFull(start)} – ${fmtFull(end)}`;
-  }
-  return fmtFull(start);
 }

@@ -4,9 +4,7 @@ import { render, screen } from "@testing-library/react";
 import HomePage from "../HomePage";
 
 // Mock the child components
-jest.mock("../../NavBar", () => () => (
-  <div data-testid="navbar">NavBar Component</div>
-));
+jest.mock("../../ui/TravelMap", () => () => <div data-testid="travel" />);
 jest.mock("../AboutMe", () => () => (
   <div data-testid="about-me">AboutMe Component</div>
 ));
@@ -14,7 +12,7 @@ jest.mock("../Projects", () => () => (
   <div data-testid="projects">Projects Component</div>
 ));
 jest.mock("../../Footer", () => () => (
-  <div data-testid="footer">Footer Component</div>
+  <footer data-testid="footer">Footer Component</footer>
 ));
 
 describe("HomePage", () => {
@@ -25,6 +23,7 @@ describe("HomePage", () => {
   test("renders all main sections", () => {
     expect(screen.getByTestId("about-me")).toBeInTheDocument();
     expect(screen.getByTestId("projects")).toBeInTheDocument();
+    expect(screen.getByTestId("travel")).toBeInTheDocument();
     expect(screen.getByTestId("footer")).toBeInTheDocument();
   });
 
@@ -32,15 +31,8 @@ describe("HomePage", () => {
     const mainElement = screen.getByRole("main");
     const footerElement = screen.getByRole("contentinfo");
 
-    expect(mainElement).toHaveClass("bg-black");
-    expect(footerElement).toHaveClass("bg-black");
-  });
-
-  test("maintains proper styling classes", () => {
-    const bodyElement = document.querySelector("body");
-    const containerDiv = document.querySelector("div.bg-black.h-screen");
-
-    expect(bodyElement).toHaveClass("bg-black", "h-screen");
-    expect(containerDiv).toBeInTheDocument();
+    expect(mainElement).toContainElement(screen.getByTestId("projects"));
+    expect(mainElement).not.toContainElement(footerElement);
+    expect(mainElement.closest(".bg-black")).toHaveClass("min-h-screen");
   });
 });

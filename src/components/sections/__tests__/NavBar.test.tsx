@@ -33,7 +33,7 @@ describe("NavBar Component", () => {
     );
     expect(screen.getByText("Projects").closest("a")).toHaveAttribute(
       "href",
-      "/#projects"
+      "/#projects-all"
     );
   });
 

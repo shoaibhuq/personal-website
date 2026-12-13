@@ -48,10 +48,8 @@ describe("NavBar", () => {
   test("has correct styling classes", () => {
     const header = document.querySelector("header");
     expect(header).toHaveClass(
-      "border-white",
-      "border",
-      "bg-black/70",
-      "backdrop-blur-sm"
+      "fixed",
+      "glass-nav"
     );
 
     const nav = document.querySelector("nav");
