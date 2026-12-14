@@ -17,7 +17,7 @@ export default function NavBar() {
     <Link to="/" onClick={() => {
         setOpen(false);
         if (pathname === "/" && !hash) window.scrollTo(0, 0);
-      }} className="font-semibold text-white">
+      }} className="brand">
       shoaibhuq.com
     </Link>
   );
@@ -38,24 +38,24 @@ export default function NavBar() {
   ));
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 glass-nav border-b border-white/15">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 lg:px-8 h-[72px]" aria-label="Global">
+    <header className="fixed inset-x-0 top-0 z-50 glass-nav px-3 pt-3 sm:px-5 sm:pt-4">
+      <nav className="mx-auto flex max-w-7xl items-center justify-between h-[60px] pl-6 pr-3 lg:pr-7" aria-label="Global">
         {home}
-        <button className="lg:hidden text-white p-2" onClick={() => setOpen(true)} aria-label="Open main menu">
+        <button className="lg:hidden text-ink p-2" onClick={() => setOpen(true)} aria-label="Open main menu">
           <Bars3Icon className="h-6 w-6" />
         </button>
         <div className="hidden lg:flex gap-10">{links}</div>
       </nav>
       <Dialog as="div" className="relative z-[100]" open={open} onClose={setOpen}>
-        <div className="fixed inset-0 bg-black/60" />
-        <Dialog.Panel className="fixed inset-y-0 right-0 w-full max-w-sm overflow-auto bg-black px-6">
-          <div className="flex h-[72px] items-center justify-between">
+        <div className="fixed inset-0 bg-paper/40 backdrop-blur-sm" />
+        <Dialog.Panel className="fixed inset-y-0 right-0 w-full max-w-sm overflow-auto bg-paper/90 backdrop-blur-2xl px-6 border-l border-ink/10">
+          <div className="flex h-[76px] items-center justify-between pt-3">
             {home}
-            <button className="text-white p-2" onClick={() => setOpen(false)} aria-label="Close menu">
+            <button className="text-ink p-2" onClick={() => setOpen(false)} aria-label="Close menu">
               <XMarkIcon className="h-6 w-6" />
             </button>
           </div>
-          <div className="flex flex-col items-start gap-6 py-8">{links}</div>
+          <div className="flex flex-col items-start gap-5 py-8 text-lg">{links}</div>
         </Dialog.Panel>
       </Dialog>
     </header>

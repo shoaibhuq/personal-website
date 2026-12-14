@@ -109,8 +109,11 @@ export default function Projects() {
   const [compact, setCompact] = useState(false);
   return (
     <section id="projects" className="section">
-      <div id="projects-all" className="flex items-center justify-between gap-5 flex-wrap">
-        <h2>Projects</h2>
+      <div id="projects-all" className="section-head">
+        <div>
+          <p className="eyebrow">Selected work</p>
+          <h2>Projects</h2>
+        </div>
         <div role="group" aria-label="View mode" className="flex gap-5">
           <button className="nav-link" aria-pressed={!compact} onClick={() => setCompact(false)}>
             <Rows3 size={16} /> Detailed
@@ -120,22 +123,26 @@ export default function Projects() {
           </button>
         </div>
       </div>
-      <ul className={compact ? "compact-projects" : "projects"}>
+      <ul className={compact ? "compact-projects surface" : "projects"}>
         {posts.map(post => (
           <li key={post.id}>
-            <article>
-              {!compact && post.imageUrl && (
+            <article className={compact ? undefined : "surface"}>
+              {!compact && (post.imageUrl ? (
                 <div className="project-image">
                   <img src={post.imageUrl} loading="lazy" decoding="async" alt={post.name + " preview"} />
                 </div>
-              )}
+              ) : (
+                <div className="project-image project-art" data-variant={post.id % 4} aria-hidden="true" />
+              ))}
               <div className="flex flex-col flex-1">
                 <h3>{post.name}</h3>
-                <p className="text-sm text-neutral-400 my-2">{post.type} · {post.date}</p>
+                <p className="meta">{post.type} · {post.date}</p>
                 {!compact && (
                   <>
-                    <p className="text-neutral-300 leading-7">{post.description}</p>
-                    <p className="text-sm text-neutral-400 my-4">{post.tags.join(" / ")}</p>
+                    <p className="text-ink-soft leading-7">{post.description}</p>
+                    <div className="tag-list">
+                      {post.tags.map(tag => <span key={tag}>{tag}</span>)}
+                    </div>
                   </>
                 )}
               </div>

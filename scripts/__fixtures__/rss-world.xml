@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Test data only: invented headlines for scripts/world-mood-test.mjs. -->
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Fixture World Desk</title>
+    <link>https://news.example.com/world</link>
+    <description>Invented sample feed</description>
+    <atom:link href="https://news.example.com/world/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title><![CDATA[Ceasefire talks resume as aid convoys wait at the border]]></title>
+      <description><![CDATA[<p>Negotiators met for a <b>third</b> day &amp; agreed to keep talking.</p>]]></description>
+      <link>https://news.example.com/world/fixture-0001</link>
+      <guid isPermaLink="false">fixture-0001</guid>
+      <pubDate>Sun, 13 Dec 2026 09:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Earthquake shakes coastal province &#8211; rescue teams search rubble</title>
+      <description>Officials said the tremor was felt in three neighbouring towns.</description>
+      <link>https://news.example.com/world/fixture-0002</link>
+      <pubDate>Sat, 12 Dec 2026 14:30:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Troops pull back from northern ridge after week of clashes</title>
+      <description>&lt;p&gt;Artillery fire fell silent on Thursday, &lt;a href="https://news.example.com/x"&gt;residents said&lt;/a&gt;.&lt;/p&gt;</description>
+      <link>https://news.example.com/world/fixture-0003</link>
+      <pubDate>Fri, 11 Dec 2026 07:15:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Hospitals in the capital report shortages of medical supplies</title>
+      <description>Doctors say deliveries have been delayed for two weeks.</description>
+      <pubDate>Thu, 10 Dec 2026 18:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Protesters gather outside parliament ahead of confidence vote</title>
+      <description>The coalition needs a majority of three.</description>
+      <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Floods displace thousands in river delta</title>
+      <description>Heavy rain continued for a fifth day.</description>
+      <pubDate>Tue, 08 Dec 2026 16:45:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Missile strikes hit fuel depot near port city</title>
+      <description>No casualties were reported.</description>
+      <pubDate>Mon, 07 Dec 2026 05:20:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Aid agencies warn of famine risk in besieged district</title>
+      <description>Food stocks are expected to run out within a month.</description>
+      <pubDate>Sun, 13 Dec 2026 20:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Election officials begin recount in disputed constituency</title>
+      <description>Results are expected by Friday.</description>
+      <pubDate>Sat, 12 Dec 2026 10:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Drone attack damages power station</title>
+      <description>Engineers expect repairs to take several days.</description>
+      <pubDate>Fri, 11 Dec 2026 22:10:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Hostages released after mediation by neighbouring states</title>
+      <description>Families gathered at the airport to meet them.</description>
+      <pubDate>Thu, 10 Dec 2026 08:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Wildfire smoke blankets mountain towns as heatwave persists</title>
+      <description>Schools were closed as a precaution.</description>
+      <pubDate>Wed, 09 Dec 2026 15:30:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Gaza aid deliveries resume after crossing reopens</title>
+      <description>Lorries carrying flour and medicine crossed in the morning.</description>
+      <pubDate>Tue, 08 Dec 2026 11:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Red Sea shipping routes face fresh disruption</title>
+      <description>Several carriers changed course this week.</description>
+      <pubDate>Mon, 07 Dec 2026 19:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Old summit communique published</title>
+      <description>This item is outside the eight-day window.</description>
+      <pubDate>Fri, 20 Nov 2026 09:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Archive story about a harbour festival</title>
+      <description>This item is also outside the window.</description>
+      <pubDate>Sun, 01 Nov 2026 09:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Volunteers rebuild school damaged in storm</title>
+      <description>This item has no publication date and is kept.</description>
+    </item>
+    <item>
+      <title>Court ruling on press freedom expected next week</title>
+      <description>This item has an unparseable date and is kept.</description>
+      <pubDate>sometime soon</pubDate>
+    </item>
+    <item>
+      <media:title>Media title that must not be used</media:title>
+      <title>Football club strikers sign new contracts</title>
+      <description>Both players extended their deals until 2029.</description>
+      <pubDate>Sat, 12 Dec 2026 17:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Leaders&#39; &quot;roadmap&quot; for reconstruction &amp; recovery unveiled</title>
+      <description>Caf&eacute; owners welcomed the plan&nbsp;&#x2014; cautiously.</description>
+      <pubDate>Fri, 11 Dec 2026 13:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>

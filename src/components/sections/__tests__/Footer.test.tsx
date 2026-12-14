@@ -13,7 +13,7 @@ describe('Footer Component', () => {
   it('renders social media links', () => {
     expect(screen.getByRole('link', { name: /instagram/i })).toHaveAttribute(
       'href',
-      'https://www.instagram.com/cotton_shwab_?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=='
+      'https://www.instagram.com/cotton_shwab_/'
     );
     expect(screen.getByRole('link', { name: /github/i })).toHaveAttribute(
       'href',
@@ -26,10 +26,11 @@ describe('Footer Component', () => {
     expect(screen.getByRole('link', { name: /github/i })).toBeInTheDocument();
   });
 
-  it('has correct aria-labels for social links', () => {
+  it('gives every social link an accessible name and theme colour', () => {
     const socialLinks = screen.getAllByRole('link');
     socialLinks.forEach(link => {
-      expect(link).toHaveAttribute('class', expect.stringContaining('text-gray-400'));
+      expect(link).toHaveAccessibleName();
+      expect(link).toHaveClass('text-ink-soft');
     });
   });
 });

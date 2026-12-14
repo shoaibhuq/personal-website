@@ -40,6 +40,7 @@ export default function Photography() {
     <main className="page-width pb-24">
       <section className="intro photo-intro">
         <div>
+          <p className="eyebrow">Portraits · Graduations · Events</p>
           <h1>Photography</h1>
           <p>I’m Shoaib, a Dallas photographer. I shoot portraits, graduations, weddings and events. I also take my camera along when I travel.</p>
           <div className="actions">
@@ -75,7 +76,7 @@ export default function Photography() {
           <button onClick={() => viewer.current?.close()} aria-label="Close viewer"><X /></button>
         </div>
       </dialog>
-      <section className="photo-contact">
+      <section className="photo-contact surface">
         <div>
           <h2>Plan a session</h2>
           <p>Tell me what you have in mind and when you’re available.</p>
@@ -87,7 +88,7 @@ export default function Photography() {
         {book}
       </section>
       {booking && (
-        <Suspense fallback={<p role="status" className="fixed inset-x-0 bottom-16 text-center bg-black p-3">Loading calendar…</p>}>
+        <Suspense fallback={<p role="status" className="surface fixed inset-x-6 bottom-20 mx-auto max-w-xs p-3 text-center">Loading calendar…</p>}>
           <BookingModal open onClose={() => setBooking(false)} />
         </Suspense>
       )}

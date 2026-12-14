@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Test data only: invented headlines for scripts/world-mood-test.mjs. -->
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Fixture Region Desk</title>
+  <id>urn:example:fixture-region</id>
+  <updated>2026-12-13T08:00:00Z</updated>
+  <link href="https://news.example.com/region"/>
+  <entry>
+    <title type="html">Israeli and Palestinian negotiators meet for new round</title>
+    <id>urn:example:fixture-0201</id>
+    <link href="https://news.example.com/region/fixture-0201"/>
+    <published>2026-12-13T08:00:00Z</published>
+    <updated>2026-12-13T09:00:00Z</updated>
+    <summary type="html">&lt;p&gt;Both delegations described the session as &lt;em&gt;constructive&lt;/em&gt;.&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title type="html">Strikes on Lebanon&amp;#8217;s south kill four</title>
+    <id>urn:example:fixture-0202</id>
+    <published>2026-12-12T08:00:00Z</published>
+    <summary>Local officials said two of the dead were farmers.</summary>
+  </entry>
+  <entry>
+    <title>Iran says talks on its nuclear programme will continue</title>
+    <id>urn:example:fixture-0203</id>
+    <published>2026-12-11T08:00:00+03:30</published>
+    <summary>A spokesman gave no date for the next meeting.</summary>
+  </entry>
+  <entry>
+    <title>Houthi drone intercepted over Red Sea</title>
+    <id>urn:example:fixture-0204</id>
+    <published>2026-12-10T08:00:00Z</published>
+    <summary>A naval vessel reported no damage.</summary>
+  </entry>
+  <entry>
+    <title>West Bank village mourns teenagers killed in raid</title>
+    <id>urn:example:fixture-0205</id>
+    <published>2026-12-09T08:00:00Z</published>
+    <summary>Hundreds attended the funerals.</summary>
+  </entry>
+  <entry>
+    <title>Tehran residents queue for fuel as prices rise</title>
+    <id>urn:example:fixture-0206</id>
+    <published>2026-12-08T08:00:00Z</published>
+    <summary>Petrol stations limited sales to twenty litres.</summary>
+  </entry>
+  <entry>
+    <title>Hezbollah and Israel exchange fire across border</title>
+    <id>urn:example:fixture-0207</id>
+    <published>2026-12-07T08:00:00Z</published>
+    <summary>Residents on both sides were told to stay near shelters.</summary>
+  </entry>
+  <entry>
+    <title>Hamas says hostage release talks are progressing</title>
+    <id>urn:example:fixture-0208</id>
+    <published>2026-12-13T14:00:00Z</published>
+    <summary>Mediators are expected to present a new proposal.</summary>
+  </entry>
+  <entry>
+    <title>UN warns displaced families in Gaza face winter without shelter</title>
+    <id>urn:example:fixture-0209</id>
+    <published>2026-12-12T14:00:00Z</published>
+    <summary>Agencies appealed for tents and blankets.</summary>
+  </entry>
+  <entry>
+    <title>Persian Gulf states hold emergency summit</title>
+    <id>urn:example:fixture-0210</id>
+    <published>2026-12-11T14:00:00Z</published>
+    <summary>Foreign ministers will meet again next month.</summary>
+  </entry>
+  <entry>
+    <title>Refugees return to rebuilt neighbourhood</title>
+    <id>urn:example:fixture-0211</id>
+    <published>2026-12-10T14:00:00Z</published>
+    <summary>The first families moved back on Tuesday.</summary>
+  </entry>
+  <entry>
+    <title>Desert storm closes highways across the region</title>
+    <id>urn:example:fixture-0212</id>
+    <published>2026-12-09T14:00:00Z</published>
+    <summary>Visibility fell below fifty metres.</summary>
+  </entry>
+  <entry>
+    <title>Truce holds for second week in border region</title>
+    <id>urn:example:fixture-0213</id>
+    <updated>2026-12-10T10:00:00Z</updated>
+    <summary>This entry has only an updated date.</summary>
+  </entry>
+  <entry>
+    <title>Old analysis piece</title>
+    <id>urn:example:fixture-0214</id>
+    <published>2026-11-25T10:00:00Z</published>
+    <summary>This entry is outside the eight-day window.</summary>
+  </entry>
+  <entry>
+    <title>Ceasefire Talks Resume As Aid Convoys Wait At The Border!</title>
+    <id>urn:example:fixture-0215</id>
+    <published>2026-12-13T10:00:00Z</published>
+    <summary>Same story as in the world fixture, differently cased: de-duplicated.</summary>
+  </entry>
+</feed>
