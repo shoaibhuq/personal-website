@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "week": "2026-12-14",
+  "generatedAt": "2026-12-14T14:19:20.516Z",
+  "headlineCount": 257,
+  "sources": [
+    {
+      "name": "BBC World",
+      "items": 23
+    },
+    {
+      "name": "BBC Middle East",
+      "items": 14
+    },
+    {
+      "name": "BBC Business",
+      "items": 39
+    },
+    {
+      "name": "Al Jazeera",
+      "items": 25
+    },
+    {
+      "name": "NPR World",
+      "items": 10
+    },
+    {
+      "name": "NPR Economy",
+      "items": 10
+    },
+    {
+      "name": "Guardian World",
+      "items": 45
+    },
+    {
+      "name": "Guardian Middle East",
+      "items": 20
+    },
+    {
+      "name": "Guardian Business",
+      "items": 13
+    },
+    {
+      "name": "NYT World",
+      "items": 54
+    },
+    {
+      "name": "NYT Economy",
+      "items": 20
+    }
+  ],
+  "mood": {
+    "tension": 0.761,
+    "grief": 0.567,
+    "strain": 0.513,
+    "hope": 0.568,
+    "unrest": 0.397,
+    "nature": 0.312
+  },
+  "focus": 0.206,
+  "intensity": 0.832,
+  "momentum": 0.559,
+  "themes": {
+    "tension": {
+      "hits": 92,
+      "top": [
+        ["attack", 27],
+        ["killed", 23],
+        ["military", 17],
+        ["explosion", 12],
+        ["strike", 12],
+        ["war", 12]
+      ]
+    },
+    "grief": {
+      "hits": 43,
+      "top": [
+        ["injured", 10],
+        ["dies", 6],
+        ["survivors", 6],
+        ["death", 4],
+        ["died", 4],
+        ["hospital", 4]
+      ]
+    },
+    "strain": {
+      "hits": 37,
+      "top": [
+        ["inflation", 11],
+        ["disrupt", 4],
+        ["sanctions", 4],
+        ["cost of living", 3],
+        ["oil prices", 3],
+        ["raise interest rates", 3]
+      ]
+    },
+    "hope": {
+      "hits": 36,
+      "top": [
+        ["hope", 9],
+        ["rescuers", 7],
+        ["relief", 5],
+        ["peace", 3],
+        ["recovery", 3],
+        ["ceasefire", 2]
+      ]
+    },
+    "unrest": {
+      "hits": 26,
+      "top": [
+        ["protest", 6],
+        ["election", 5],
+        ["arrests", 3],
+        ["resigns", 3],
+        ["vote", 3],
+        ["confidence vote", 2]
+      ]
+    },
+    "nature": {
+      "hits": 12,
+      "top": [
+        ["earthquake", 6],
+        ["climate", 3],
+        ["quake", 3],
+        ["weather", 3],
+        ["bushfire", 1],
+        ["cyclone", 1]
+      ]
+    }
+  }
+}
