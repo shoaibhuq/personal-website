@@ -8,6 +8,7 @@ import AtmospherePanel from "./atmosphere/AtmospherePanel";
 
 const Photography = lazy(() => import("./components/sections/Photography"));
 const Contact = lazy(() => import("./components/sections/Contact"));
+const Blog = lazy(() => import("./blog/Blog"));
 const HomePage = lazy(() => import("./components/sections/HomePage"));
 
 function Page() {
@@ -20,6 +21,7 @@ function Page() {
       "/": "Shoaib Huq",
       "/photography": "Photography | Shoaib Huq",
       "/contact": "Contact | Shoaib Huq",
+      "/blog": "Blog | Shoaib Huq",
     };
     document.title = titles[pathname.replace(/\/$/, "") || "/"] ?? "Page not found | Shoaib Huq";
   }, [pathname, hash]);
@@ -29,6 +31,7 @@ function Page() {
         <Route path="/" element={<HomePage />} />
         <Route path="/photography" element={<Photography />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/blog/:slug?" element={<Blog />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </div>

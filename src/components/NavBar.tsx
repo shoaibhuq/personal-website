@@ -8,6 +8,7 @@ const navigation = [
   { name: "About Me", to: "/#about" },
   { name: "Projects", to: "/#projects-all" },
   { name: "Contact Me", to: "/contact", preload: () => import("./sections/Contact") },
+  { name: "Blog", to: "/blog", preload: () => import("../blog/Blog") },
   { name: "Photography", to: "/photography", preload: () => import("./sections/Photography") },
 ];
 
@@ -33,7 +34,7 @@ export default function NavBar({ children }: { children?: ReactNode }) {
           else window.scrollTo(0, 0);
         }
       }}
-      aria-current={(pathname + hash === to || (to === "/#about" && pathname === "/" && !hash)) ? "page" : undefined}
+      aria-current={(pathname + hash === to || (to === "/blog" && (pathname === "/blog" || pathname.startsWith("/blog/"))) || (to === "/#about" && pathname === "/" && !hash)) ? "page" : undefined}
       className="nav-link">
       {name}
     </Link>
@@ -46,7 +47,7 @@ export default function NavBar({ children }: { children?: ReactNode }) {
         <button className="lg:hidden order-last text-ink p-2" onClick={() => setOpen(true)} aria-label="Open main menu">
           <Bars3Icon className="h-6 w-6" />
         </button>
-        <div className="hidden lg:flex gap-10">{links}</div>
+        <div className="hidden lg:flex gap-7 xl:gap-10">{links}</div>
         {children}
       </nav>
       <Dialog as="div" className="relative z-[100]" open={open} onClose={setOpen}>
