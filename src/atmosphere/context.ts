@@ -2,10 +2,14 @@ import { createContext, useContext } from "react";
 import type { Weather } from "../../api/weather";
 import type { Atmosphere } from "./compose";
 import type { Light, Season } from "./sky";
+import type { ArtChoice, Edition } from "./edition";
 import type { WorldWeek } from "./world";
 
 export type AtmosphereState = {
   atmosphere: Atmosphere;
+  edition: Edition | null;
+  choice: ArtChoice;
+  choose: (next: ArtChoice) => void;
   /** The moment being shown; `live` follows the clock. */
   at: Date;
   live: boolean;

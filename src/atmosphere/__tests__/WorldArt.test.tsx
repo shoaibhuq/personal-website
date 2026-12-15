@@ -1,4 +1,5 @@
 import { render } from "@testing-library/react";
+import { makeEdition } from "../edition";
 import WorldArt from "../WorldArt";
 import { selectStudies } from "../artStudies";
 import { CALM, MOODS, type WorldWeek } from "../world";
@@ -18,11 +19,11 @@ test("selects only the strongest relevant studies without replacing the quiet fa
 });
 
 test("renders six distinct shape families without WebGL, including reduced motion", () => {
-  const { container, rerender } = render(<WorldArt week={null} still />);
+  const { container, rerender } = render(<WorldArt edition={null} still />);
   expect(container).toBeEmptyDOMElement();
   const signatures = new Set<string>();
   for (const mood of MOODS) {
-    rerender(<WorldArt week={week({ [mood]: .8 })} still />);
+    rerender(<WorldArt edition={makeEdition(week({ [mood]: .8 }))} still />);
     const svg = container.querySelector(`svg[data-study="${mood}"]`)!;
     expect(svg).toHaveAttribute("aria-hidden", "true");
     expect(container.firstElementChild).toHaveAttribute("data-still", "true");

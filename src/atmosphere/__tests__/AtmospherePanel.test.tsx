@@ -80,3 +80,17 @@ test("opens on the moment in the link and ignores the future", async () => {
   await renderPanel();
   expect(fetch).toHaveBeenCalledWith("/api/weather", expect.anything());
 });
+
+test("opens the art studio, remixes both controls, and returns to automatic", async () => {
+  HTMLDialogElement.prototype.showModal = function () { this.open = true; };
+  await renderPanel();
+  fireEvent.click(screen.getByRole("button", { name: "Explore artwork" }));
+  const dialog = screen.getByRole("dialog", { name: "World art studio" });
+  fireEvent.click(within(dialog).getByRole("button", { name: "Transit" }));
+  fireEvent.click(within(dialog).getByRole("button", { name: "Reef" }));
+  expect(window.location.search).toBe("?art=transit&palette=reef");
+  fireEvent.click(within(dialog).getByRole("button", { name: "Remix" }));
+  expect(window.location.search).not.toBe("?art=transit&palette=reef");
+  fireEvent.click(within(dialog).getByRole("button", { name: "Follow the week" }));
+  expect(window.location.search).toBe("");
+});

@@ -1,19 +1,18 @@
-import { useId, useMemo } from "react";
-import { randomStudy, selectStudies, STUDIES, type ArtStudy } from "./artStudies";
-import type { WorldWeek } from "./world";
+import { memo, useId } from "react";
+import { randomStudy, type ArtStudy } from "./artStudies";
+import Print from "./Print";
+import type { Edition } from "./edition";
+import "./artStudio.css";
 
 const times = <T,>(length: number, render: (index: number) => T) =>
   Array.from({ length }, (_, index) => render(index));
 
-function Study({ study }: { study: ArtStudy }) {
+function Study({ study, ink, accent }: { study: ArtStudy; ink: string; accent: string }) {
   const { mood, score, intensity, seed } = study;
   const id = useId();
   const random = randomStudy(seed);
   const offset = (random() - 0.5) * 42;
   const count = Math.round(5 + score * 10);
-  const hue = STUDIES[mood].hue;
-  const ink = `hsl(${hue} 75% 63%)`;
-  const accent = `hsl(${(hue + 33) % 360} 82% 73%)`;
   let forms;
 
   switch (mood) {
@@ -74,7 +73,7 @@ function Study({ study }: { study: ArtStudy }) {
       break;
   }
 
-  return <svg className="world-art-study" viewBox="0 0 960 640" preserveAspectRatio="xMaxYMid slice"
+  return <svg className="world-art-study" viewBox="0 0 960 640" preserveAspectRatio="xMidYMid meet"
     data-study={mood} aria-hidden="true">
     <defs>
       <radialGradient id={id} cx="66%" cy="44%">
@@ -94,12 +93,21 @@ function Study({ study }: { study: ArtStudy }) {
   </svg>;
 }
 
-export default function WorldArt({ week, still }: { week: WorldWeek | null; still: boolean }) {
-  const studies = useMemo(() => selectStudies(week), [week]);
-  if (!studies.length) return null;
+// The print is shared by the page, the thumbnail and the full-size viewer.
+// The two strongest signals supply an additional figurative vocabulary.
+export const Artwork = memo(function Artwork({ edition }: { edition: Edition }) {
+  return <div className="weekly-artwork" aria-hidden="true">
+    <Print edition={edition} />
+    {edition.studies.map((study, i) =>
+      <Study key={study.seed} study={study} ink={edition.voices[i].ink} accent={edition.voices[i + 2].ink} />)}
+  </div>;
+});
+
+export default function WorldArt({ edition, still }: { edition: Edition | null; still: boolean }) {
+  if (!edition) return null;
   return <div className="world-art" aria-hidden="true" data-still={still || undefined}>
-    {studies.map((study, i) => <div className={`world-art-plate world-art-plate--${i}`} key={study.seed}>
-      <Study study={study} />
-    </div>)}
+    <div className="world-art-plate" key={edition.week.week + edition.layout + edition.palette}>
+      <Artwork edition={edition} />
+    </div>
   </div>;
 }

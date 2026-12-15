@@ -1,7 +1,9 @@
 import { useEffect, useId, useRef, useState } from "react";
-import { Clock3, Link2, X } from "lucide-react";
+import { Clock3, Link2, Palette, X } from "lucide-react";
 import { describeWeather, weekColor } from "./compose";
-import { selectStudies, STUDIES } from "./artStudies";
+import { STUDIES } from "./artStudies";
+import ArtStudio from "./ArtStudio";
+import { writeChoice } from "./edition";
 import { useAtmosphere } from "./context";
 import { fromLocal, localDate, localParts, LOCATION, seasonLabel } from "./sky";
 
@@ -12,8 +14,11 @@ const formatWeek = (week: string) =>
 
 /** Shows what the painting is reading and lets visitors revisit any moment. */
 export default function AtmospherePanel() {
-  const { at, live, season, seasonProgress, light, weather, week, weeks, visit, atmosphere } = useAtmosphere();
+  const { at, live, season, seasonProgress, light, weather, week, weeks, visit, atmosphere, edition, choice } = useAtmosphere();
   const [open, setOpen] = useState(false);
+  const [viewing, setViewing] = useState(false);
+  const launcher = useRef<HTMLButtonElement>(null);
+  const explore = () => { setOpen(false); setViewing(true); };
   const [copied, setCopied] = useState(false);
   const panel = useId();
   const root = useRef<HTMLDivElement>(null);
@@ -35,7 +40,7 @@ export default function AtmospherePanel() {
     };
   }, [open]);
 
-  const studies = selectStudies(week);
+  const studies = edition?.studies ?? [];
   const conditions = describeWeather(weather, light.night);
   const moment = at.toLocaleString("en-US", {
     timeZone: LOCATION.timeZone, month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit",
@@ -50,6 +55,14 @@ export default function AtmospherePanel() {
 
   return (
     <div className="atmosphere" ref={root}>
+      {edition && <button type="button" className="art-launch" ref={launcher}
+        aria-label="Explore artwork" aria-haspopup="dialog" onClick={explore}>
+        <Palette aria-hidden size={16} /> <span>Art</span>
+      </button>}
+      {viewing && edition && <ArtStudio edition={edition} onClose={() => {
+        setViewing(false);
+        launcher.current?.focus();
+      }} />}
       <button type="button" className="atmosphere-toggle" aria-label={`Atmosphere: ${live ? conditions ?? seasonLabel(season, seasonProgress) : moment}`}
         aria-expanded={open} aria-controls={panel}
         onClick={() => {
@@ -76,12 +89,15 @@ export default function AtmospherePanel() {
           </dl>
           <p className="atmosphere-note">
             The light trails follow {LOCATION.name}’s weather, season and time of day.
-            The abstract shapes interpret the prevailing themes in that week’s headlines.
+            {edition ? "The week’s headline themes shape the print." : "No strong headline signal for this date."}
           </p>
 
           {studies.length > 0 && (
             <div className="atmosphere-art-reference">
               <p className="eyebrow">Art studies</p>
+              <button type="button" className="text-link" onClick={explore}>
+                {edition?.layout} / {edition?.palette} · Change artwork
+              </button>
               <ul>{studies.map(({ mood }) => {
                 const { title, reference, form } = STUDIES[mood];
                 return <li key={mood}><strong>{title}</strong> <span>· {form}</span>
@@ -124,6 +140,7 @@ export default function AtmospherePanel() {
             <button type="button" className="text-link" onClick={() => {
               // Navigating between pages drops the query, so rebuild it from the moment shown.
               const link = new URL(window.location.href);
+              writeChoice(link, choice);
               if (live) link.searchParams.delete("at");
               else link.searchParams.set("at", `${localDate(at)}T${parts.hour}:${parts.minute}`);
               navigator.clipboard?.writeText(link.href).then(() => {
