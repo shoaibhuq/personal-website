@@ -129,7 +129,7 @@ body:has(.viewer[open]) { overflow: hidden; }
 }
 .text-link:hover { text-decoration-color: rgb(var(--accent)); color: rgb(var(--accent)); }
 
-.portraits { position: relative; width: 100%; max-width: 482px; justify-self: end; }
+.portraits { position: relative; isolation: isolate; transform: translateZ(0); width: 100%; max-width: 482px; justify-self: end; }
 .portrait-frame {
   position: relative; overflow: hidden; aspect-ratio: 4 / 5;
   border-radius: 5px; background: rgb(var(--paper));
@@ -168,8 +168,7 @@ body:has(.viewer[open]) { overflow: hidden; }
 .projects .featured article { display: flex; flex-direction: column; height: 100%; }
 .project-image {
   position: relative; overflow: hidden; aspect-ratio: 1.6; margin-bottom: 24px; border-radius: 6px;
-  border: 1px solid var(--hairline); background: rgb(var(--sky-1) / .5);
-  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--hairline); background: rgb(var(--sky-1) / .62);
 }
 .project-image img { position: absolute; inset: 9%; width: 82%; height: 82%; object-fit: contain; filter: drop-shadow(0 12px 18px rgb(0 0 0 / .4)); }
 .projects .indexed { grid-column: 1/-1; border-top: 1px solid var(--hairline); }
@@ -217,7 +216,7 @@ body:has(.viewer[open]) { overflow: hidden; }
   transition: transform .25s var(--ease-out), background .25s;
 }
 .contact-card:hover { transform: translateX(4px); background: var(--surface-strong); }
-.contact-card img { filter: brightness(0) invert(1); }
+.contact-card[href^="https://github.com/"] img { filter: invert(1); }
 .contact-card img, .contact-card svg { width: 24px; height: 24px; }
 
 /* Travel map */
@@ -321,7 +320,7 @@ body:has(.viewer[open]) { overflow: hidden; }
 .map-help { font-size: 13px; color: rgb(var(--ink-soft)); margin-top: 12px; }
 
 /* Atmosphere control */
-.atmosphere { position: fixed; left: 18px; bottom: 18px; z-index: 60; display: grid; justify-items: start; gap: 10px; }
+.atmosphere { position: relative; }
 .atmosphere-toggle {
   display: inline-flex; align-items: center; gap: 9px; padding: 7px 14px 7px 8px; border-radius: 999px;
   font-size: 13px; font-weight: 600; color: rgb(var(--ink));
@@ -333,12 +332,13 @@ body:has(.viewer[open]) { overflow: hidden; }
 .atmosphere-swatch i { width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgb(var(--paper)); }
 .atmosphere-swatch i + i { margin-left: -6px; }
 .atmosphere-panel {
+  position: absolute; top: calc(100% + 22px); right: 0;
   max-height: calc(100dvh - 96px); overflow-y: auto;
-  width: min(380px, calc(100vw - 36px)); padding: 18px 20px; border-radius: 20px;
-  background: var(--surface-strong); border: 1px solid var(--hairline);
+  width: min(380px, calc(100vw - 36px)); padding: 18px 20px; border-radius: 12px;
+  background: rgb(var(--paper) / .98); border: 1px solid var(--hairline);
   backdrop-filter: blur(22px) saturate(140%); -webkit-backdrop-filter: blur(22px) saturate(140%);
   box-shadow: 0 30px 60px -30px rgb(0 0 0 / .85);
-  transform-origin: bottom left; animation: rise .28s var(--ease-out);
+  transform-origin: top right; animation: rise .28s var(--ease-out);
 }
 .atmosphere-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .atmosphere-head button { padding: 6px; border-radius: 50%; color: rgb(var(--ink-soft)); }
@@ -361,6 +361,10 @@ body:has(.viewer[open]) { overflow: hidden; }
 .atmosphere-actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-top: 16px; }
 .atmosphere-actions .text-link { font-size: 13px; }
 
+@media (max-width: 1023px) {
+  .atmosphere { margin-left: auto; margin-right: 12px; }
+  .atmosphere-panel { right: -52px; }
+}
 @media (max-width: 950px) {
   .projects { column-gap: 18px; }
   .intro, .photo-intro { gap: 32px; grid-template-columns: 1fr 1fr; }
@@ -374,7 +378,7 @@ body:has(.viewer[open]) { overflow: hidden; }
   .photo-intro h1 { font-size: min(13vw, 5.25rem); }
   .intro p.role { font-size: min(5.2vw, 1.55rem); margin: .65rem 0 1rem; }
   .portraits { max-width: none; }
-  .portrait-frame { aspect-ratio: 1.12; }
+  .portrait-frame { aspect-ratio: 1.2; }
   .portrait-frame img:first-child { object-position: 50% 77%; }
   .actions .primary-action { padding: 0 15px; }
   .actions .primary-action, .actions .text-link { font-size: 14px; gap: 6px; }
@@ -400,12 +404,18 @@ body:has(.viewer[open]) { overflow: hidden; }
   .map-zoom { top: 10px; right: 10px; }
   .map-zoom button { padding: 8px; }
   .map-controls { position: relative; left: auto; bottom: auto; transform: none; width: auto; margin: 0; border-radius: 0; border-width: 1px 0 0; padding: 8px 8px 8px 16px; }
-  .atmosphere { left: 12px; bottom: 12px; }
 }
 @media (max-width: 640px) {
   /* On phones the chip shrinks to its colours so it never covers a button. */
   .atmosphere-toggle { min-height: 44px; padding: 8px; }
+  .atmosphere-panel { top: calc(100% + 14px); width: min(380px, calc(100vw - 40px)); }
   .atmosphere-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
+@media (max-width: 370px) {
+  .brand { font-size: 15px; gap: 5px; }
+  .atmosphere-visit { grid-template-columns: minmax(0, 1fr); }
+  .atmosphere-visit .primary-action { grid-column: 1 / -1; }
 }
 
 @media (prefers-reduced-motion: no-preference) {

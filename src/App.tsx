@@ -39,11 +39,10 @@ export default function App() {
   return (
     <AtmosphereProvider>
       <BrowserRouter>
-        <NavBar />
+        <NavBar><AtmospherePanel /></NavBar>
         <Suspense fallback={<div role="status" className="pt-40 text-center text-ink-soft">Loading…</div>}>
           <Page />
         </Suspense>
-        <AtmospherePanel />
         <SpeedInsights />
       </BrowserRouter>
     </AtmosphereProvider>

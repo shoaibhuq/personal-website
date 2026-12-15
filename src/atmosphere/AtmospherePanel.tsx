@@ -48,6 +48,19 @@ export default function AtmospherePanel() {
 
   return (
     <div className="atmosphere" ref={root}>
+      <button type="button" className="atmosphere-toggle" aria-label={`Atmosphere: ${live ? conditions ?? seasonLabel(season, seasonProgress) : moment}`}
+        aria-expanded={open} aria-controls={panel}
+        onClick={() => {
+          setDay(localDate(at));
+          setTime(`${parts.hour}:${parts.minute}`);
+          setOpen(!open);
+        }}>
+        <span className="atmosphere-swatch" aria-hidden="true">
+          {atmosphere.colors.slice(2).map((color, i) => <i key={i} style={{ background: css(color) }} />)}
+        </span>
+        {!live && <Clock3 size={14} aria-hidden="true" />}
+        <span className="atmosphere-label">{live ? conditions ?? seasonLabel(season, seasonProgress) : moment}</span>
+      </button>
       {open && (
         <div id={panel} className="atmosphere-panel" role="region" aria-label="Atmosphere">
           <div className="atmosphere-head">
@@ -109,19 +122,6 @@ export default function AtmospherePanel() {
           </div>
         </div>
       )}
-
-      <button type="button" className="atmosphere-toggle" aria-expanded={open} aria-controls={panel}
-        onClick={() => {
-          setDay(localDate(at));
-          setTime(`${parts.hour}:${parts.minute}`);
-          setOpen(!open);
-        }}>
-        <span className="atmosphere-swatch" aria-hidden="true">
-          {atmosphere.colors.slice(2).map((color, i) => <i key={i} style={{ background: css(color) }} />)}
-        </span>
-        {!live && <Clock3 size={14} aria-hidden="true" />}
-        <span className="atmosphere-label">{live ? conditions ?? seasonLabel(season, seasonProgress) : moment}</span>
-      </button>
     </div>
   );
 }
