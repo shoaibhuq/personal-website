@@ -32,7 +32,10 @@ test("text stays readable over the paper in every season, day and night, whateve
       const { theme, colors } = compose({ season, progress, light, weather: sky, week: news, history: news ? [news] : [] });
       expect(contrast(theme.ink, theme.paper)).toBeGreaterThan(7);
       expect(contrast(theme.inkSoft, theme.paper)).toBeGreaterThan(4.5);
-      expect(contrast(theme.accent, theme.paper)).toBeGreaterThan(3);
+      expect(contrast(theme.accent, theme.paper)).toBeGreaterThan(4.5);
+      expect(contrast(theme.inkSoft, colors[0])).toBeGreaterThan(4.5);
+      expect(luminance(colors[0])).toBeLessThan(0.025);
+      expect(theme.dark).toBe(true);
       for (const color of colors) for (const value of color) {
         expect(value).toBeGreaterThanOrEqual(0);
         expect(value).toBeLessThanOrEqual(1);
@@ -41,10 +44,10 @@ test("text stays readable over the paper in every season, day and night, whateve
   }
 });
 
-test("night turns the theme dark and brings out the stars", () => {
+test("night deepens the dark palette and brings out the stars", () => {
   const day = compose(base);
   const night = compose({ ...base, light: NIGHT });
-  expect(day.theme.dark).toBe(false);
+  expect(luminance(day.colors[0])).toBeGreaterThan(luminance(night.colors[0]));
   expect(night.theme.dark).toBe(true);
   expect(night.particles.kind).toBe("stars");
   expect(compose({ ...base, season: "summer", light: NIGHT }).particles.kind).toBe("fireflies");

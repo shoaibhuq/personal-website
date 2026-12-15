@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowUpRight, LayoutGrid, Rows3 } from "lucide-react";
+import { ArrowUpRight, LayoutGrid, Rows3, Crown, Terminal, Disc3, Coffee, Dumbbell, type LucideIcon } from "lucide-react";
 
 const profile = "https://github.com/shoaibhuq";
 
@@ -9,7 +9,8 @@ type Project = {
   href: string;
   type: string;
   description: string;
-  imageUrl: string | null;
+  imageUrl?: string;
+  icon?: LucideIcon;
   date: string;
   tags: string[];
 };
@@ -55,7 +56,7 @@ const posts: Project[] = [
     type: "AR Experience",
     description:
       "Life-size, three-dimensional augmented reality chess experience designed for the UTD chess plaza. Play on the real plaza with virtual pieces tracked in AR.",
-    imageUrl: null,
+    icon: Crown,
     date: "2023",
     tags: ["Unity", "ARKit", "C#"],
   },
@@ -66,7 +67,7 @@ const posts: Project[] = [
     type: "Capstone · AI",
     description:
       "A VS Code extension that generates unit tests for Texas Instruments C modules using LangChain and LangGraph.",
-    imageUrl: null,
+    icon: Terminal,
     date: "2024 – 2025",
     tags: ["LangChain", "LangGraph", "VS Code", "LLMs", "C"],
   },
@@ -77,7 +78,7 @@ const posts: Project[] = [
     type: "Mobile App",
     description:
       "Set your budget, cuisine and distance, then spin the wheel to pick a nearby restaurant.",
-    imageUrl: null,
+    icon: Disc3,
     date: "Concept · In progress",
     tags: ["React Native", "Google Places", "Gamification"],
   },
@@ -88,7 +89,7 @@ const posts: Project[] = [
     type: "Mobile App",
     description:
       "A place to rate individual drinks and coffee shops, and keep track of what to order next time.",
-    imageUrl: null,
+    icon: Coffee,
     date: "Concept · In progress",
     tags: ["React Native", "AWS", "GCP", "Google Places"],
   },
@@ -99,7 +100,7 @@ const posts: Project[] = [
     type: "Mobile App",
     description:
       'Workout logging without the friction. Type notes naturally ("bench 3x5 @185") and the app parses exercises, reps, sets, and weight. Roadmap includes fuzzy autocomplete, trainer-uploaded routines, Apple Health sync, and 3D body scanning.',
-    imageUrl: null,
+    icon: Dumbbell,
     date: "Concept · In progress",
     tags: ["Swift", "NLP", "HealthKit"],
   },
@@ -116,23 +117,23 @@ export default function Projects() {
         </div>
         <div role="group" aria-label="View mode" className="flex gap-5">
           <button className="nav-link" aria-pressed={!compact} onClick={() => setCompact(false)}>
-            <Rows3 size={16} /> Detailed
+            <LayoutGrid aria-hidden size={16} /> Detailed
           </button>
           <button className="nav-link" aria-pressed={compact} onClick={() => setCompact(true)}>
-            <LayoutGrid size={16} /> Compact
+            <Rows3 aria-hidden size={16} /> Compact
           </button>
         </div>
       </div>
       <ul className={compact ? "compact-projects surface" : "projects"}>
         {posts.map(post => (
-          <li key={post.id}>
-            <article className={compact ? undefined : "surface"}>
+          <li key={post.id} className={post.imageUrl ? "featured" : "indexed"}>
+            <article>
               {!compact && (post.imageUrl ? (
                 <div className="project-image">
                   <img src={post.imageUrl} loading="lazy" decoding="async" alt={post.name + " preview"} />
                 </div>
               ) : (
-                <div className="project-image project-art" data-variant={post.id % 4} aria-hidden="true" />
+                post.icon && <post.icon className="project-symbol" aria-hidden strokeWidth={1.4} />
               ))}
               <div className="flex flex-col flex-1">
                 <h3>{post.name}</h3>

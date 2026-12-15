@@ -48,6 +48,19 @@ export default function AtmospherePanel() {
 
   return (
     <div className="atmosphere" ref={root}>
+      <button type="button" className="atmosphere-toggle" aria-label={`Atmosphere: ${live ? conditions ?? seasonLabel(season, seasonProgress) : moment}`}
+        aria-expanded={open} aria-controls={panel}
+        onClick={() => {
+          setDay(localDate(at));
+          setTime(`${parts.hour}:${parts.minute}`);
+          setOpen(!open);
+        }}>
+        <span className="atmosphere-swatch" aria-hidden="true">
+          {atmosphere.colors.slice(2).map((color, i) => <i key={i} style={{ background: css(color) }} />)}
+        </span>
+        {!live && <Clock3 size={14} aria-hidden="true" />}
+        <span className="atmosphere-label">{live ? conditions ?? seasonLabel(season, seasonProgress) : moment}</span>
+      </button>
       {open && (
         <div id={panel} className="atmosphere-panel" role="region" aria-label="Atmosphere">
           <div className="atmosphere-head">
@@ -60,8 +73,8 @@ export default function AtmospherePanel() {
             <div><dt>World</dt><dd>{week ? `Week of ${formatWeek(week.week)}` : "No reading yet"}</dd></div>
           </dl>
           <p className="atmosphere-note">
-            The painting follows {LOCATION.name}’s weather, the season and the light, and takes a quiet
-            reading of the world’s news each week. Every soft shape is one week.
+            The light trails follow {LOCATION.name}’s weather, season and time of day.
+            Each ring reflects a week of world news.
           </p>
 
           <form className="atmosphere-visit" onSubmit={go}>
@@ -109,19 +122,6 @@ export default function AtmospherePanel() {
           </div>
         </div>
       )}
-
-      <button type="button" className="atmosphere-toggle" aria-expanded={open} aria-controls={panel}
-        onClick={() => {
-          setDay(localDate(at));
-          setTime(`${parts.hour}:${parts.minute}`);
-          setOpen(!open);
-        }}>
-        <span className="atmosphere-swatch" aria-hidden="true">
-          {atmosphere.colors.slice(0, 3).map((color, i) => <i key={i} style={{ background: css(color) }} />)}
-        </span>
-        {!live && <Clock3 size={14} aria-hidden="true" />}
-        <span className="atmosphere-label">{live ? conditions ?? seasonLabel(season, seasonProgress) : moment}</span>
-      </button>
     </div>
   );
 }

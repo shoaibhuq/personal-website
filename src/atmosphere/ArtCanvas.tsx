@@ -7,8 +7,7 @@ const VERTEX = `#version 300 es
 in vec2 position;
 void main() { gl_Position = vec4(position, 0.0, 1.0); }`;
 
-// A slow watercolour: domain-warped noise mixed through five pastel colours.
-// Each world signal bends it a different way, softly enough to stay abstract.
+// Long-exposure trails. Wind sets the speed and each week's signals bend the lines.
 const FRAGMENT = `#version 300 es
 precision highp float;
 out vec4 color;
@@ -26,96 +25,60 @@ float hash(vec2 p) {
   p += dot(p, p + 45.32);
   return fract(p.x * p.y);
 }
-float noise(vec2 p) {
-  vec2 i = floor(p), f = fract(p);
-  vec2 u = f * f * (3.0 - 2.0 * f);
-  return mix(mix(hash(i), hash(i + vec2(1, 0)), u.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), u.x), u.y);
-}
-float fbm(vec2 p) {
-  float value = 0.0, amplitude = 0.5;
-  mat2 turn = mat2(1.6, 1.2, -1.2, 1.6);
-  for (int i = 0; i < 5; i++) { value += amplitude * noise(p); p = turn * p; amplitude *= 0.5; }
-  return value;
-}
-// Distance to the nearest cell border: cracks in a glaze.
-float cracks(vec2 p) {
-  vec2 i = floor(p), f = fract(p);
-  float d1 = 8.0, d2 = 8.0;
-  for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {
-    vec2 g = vec2(float(x), float(y));
-    vec2 o = vec2(hash(i + g), hash(i + g + 17.31));
-    float d = length(g + o - f);
-    if (d < d1) { d2 = d1; d1 = d; } else if (d < d2) { d2 = d; }
-  }
-  return d2 - d1;
-}
 
 void main() {
   vec2 uv = gl_FragCoord.xy / resolution;
   float aspect = resolution.x / resolution.y;
-  vec2 p = (gl_FragCoord.xy - 0.5 * resolution) / resolution.y;
-  p += (pointer - 0.5) * vec2(0.06, -0.06);
-  p.y -= scroll * 0.12;
-  float t = time * (0.012 + 0.05 * flow);
+  vec2 p = uv + (pointer - 0.5) * vec2(0.04, -0.055);
+  p.y -= sin(scroll * 1.15) * 0.15;
+  float t = time * (0.065 + 0.13 * flow);
+  float x = p.x + scroll * 0.07;
+  float bend = (0.08 + turbulence * 0.13) * sin(x * 5.0 + sin(t * 0.68));
+  float sweep = 0.10 + 0.73 * smoothstep(0.22, 1.22, x) + bend;
+  float width = 0.04 + 0.17 * (0.5 + 0.5 * cos(6.5 * x - t * 0.44));
+  float phase = sin(t * 0.56 + x * 4.3);
+  float d = p.y - sweep - phase * (0.03 + night * 0.06);
+  float edge = 1.0 - smoothstep(0.0, 0.48, abs(d));
+  vec3 c = mix(colors[0], colors[1], edge * edge * 0.65);
+  vec3 light = mix(colors[2], colors[4], 0.5 + 0.4 * phase);
 
-  float warp = 1.1 + 2.0 * turbulence;
-  vec2 q = vec2(fbm(p * 1.15 + t), fbm(p * 1.15 - t + 5.2));
-  vec2 r = vec2(fbm(p * 1.4 + q * warp + vec2(1.7, 9.2) + t * 1.3), fbm(p * 1.4 + q * warp + vec2(8.3, 2.8) - t));
-  float f = fbm(p * 1.25 + r * 1.7);
-
-  // Economic strain settles into faint sediment, drifting slowly down.
-  float bands = 0.5 + 0.5 * sin((p.y + f * 0.7 + t * 0.6) * 15.0);
-  f = mix(f, f * 0.75 + bands * 0.25, strata * 0.65);
-
-  // A wash of broad colour fields.
-  vec3 c = mix(colors[0], colors[1], smoothstep(0.32, 0.68, f));
-  c = mix(c, colors[2], smoothstep(0.5, 0.8, q.x) * 0.9);
-  c = mix(c, colors[3], smoothstep(0.52, 0.82, r.y) * 0.85);
-
-  // Large soft forms drift across it, their edges bled like wet paint.
-  vec2 bleed = (r - 0.5) * (0.3 + 0.4 * turbulence);
-  for (int i = 0; i < 4; i++) {
+  // Two crossing exposures, each with a tight edge and a fainter trail.
+  // fwidth preserves the fine lines on the fractional-resolution canvas.
+  for (int i = 0; i < 2; i++) {
     float k = float(i);
-    vec2 centre = vec2(sin(t * (0.7 + k * 0.13) + k * 2.1) * 0.5 * aspect, cos(t * (0.6 + k * 0.11) + k * 1.3) * 0.36);
-    float radius = 0.28 + 0.07 * sin(k * 1.9 + t * 2.0);
-    float d = length(p - centre + bleed);
-    c = mix(c, colors[(i + 1) % 5], smoothstep(radius, radius * 0.6, d) * 0.66);
-    c += smoothstep(0.03, 0.0, abs(d - radius * 0.86)) * 0.035;
+    float v = d + k * (0.18 * sin(x * 6.3 - t * 0.47) - 0.04);
+    float band = v / width;
+    float envelope = exp(-abs(band) * 1.65);
+    float strands = band * (4.0 + strata * 5.0) + t * 0.39;
+    float aa = clamp(fwidth(strands), 0.025, 0.5);
+    float trace = 1.0 - smoothstep(0.0, aa, abs(fract(strands) - 0.5));
+    float breaks = 1.0 - fracture * smoothstep(0.35, 0.95, sin(x * 38.0 - band * 2.0 + t));
+    float rim = exp(-abs(v) * 210.0);
+    float streak = envelope * (0.25 + trace * 0.37 * (1.0 - aa * 2.0)) + rim * 0.56;
+    vec3 tint = mix(light, colors[3], k * (0.58 + 0.36 * sin(x * 4.0 + t)));
+    c += tint * streak * breaks * (0.66 + bloom * 0.34) * (1.0 - k * 0.36);
   }
-  c = mix(c, colors[4], smoothstep(0.55, 0.9, f * r.y * 1.8) * 0.5);
 
-  // Conflict shows only as a fine craquelure, spreading as tension rises.
-  float crack = smoothstep(0.03, 0.0, cracks(p * (2.2 + fracture * 1.4) + r * 1.6));
-  float reach = smoothstep(0.72 - fracture * 0.3, 0.8 - fracture * 0.25, q.y);
-  c = mix(c, c * vec3(0.84, 0.8, 0.88), crack * reach * smoothstep(0.3, 0.9, fracture) * 0.5);
-
-  // Hope and low sun open soft light leaks.
-  float leak = smoothstep(0.55, 1.0, fbm(p * 0.7 - t * 0.6 + 3.0));
-  c += leak * bloom * 0.14 * vec3(1.0, 0.95, 0.86);
-
-  // One soft form per week of news, gently orbiting.
+  // A faint lens ring for each recorded week, newest first.
+  vec2 centered = (p - 0.5) * vec2(aspect, 1.0);
   for (int i = 0; i < ${MAX_ECHOES}; i++) {
     if (i >= echoCount) break;
     vec4 e = echoes[i];
     vec2 centre = e.xy * vec2(aspect, 1.0)
-      + 0.025 * vec2(sin(time * 0.05 + float(i) * 1.7), cos(time * 0.04 + float(i) * 2.3));
-    float d = length(p - centre + (r - 0.5) * 0.08);
-    float body = smoothstep(e.z, e.z * 0.15, d);
-    float rim = smoothstep(0.01, 0.0, abs(d - e.z * 0.7)) * 0.4;
-    c = mix(c, echoColors[i], clamp(body * 0.8 + rim, 0.0, 1.0) * e.w);
+      + 0.025 * vec2(sin(t + float(i) * 1.7), cos(t * 0.8 + float(i) * 2.3));
+    float ring = abs(length(centered - centre) - e.z);
+    float lens = exp(-ring * 54.0) * 0.38 + exp(-ring * 350.0);
+    c += echoColors[i] * lens * e.w * 0.5;
   }
 
-  // Cloud, fog and grief: a pale veil that drains some colour.
+  // Keep the text column in shadow. Clouds mute colour, not contrast.
+  float quiet = smoothstep(0.39, 0.94, uv.x) + 1.0 - smoothstep(0.0, 0.25, uv.y);
+  c = mix(colors[0], c, 0.18 + 0.75 * clamp(quiet, 0.0, 1.0));
   float luma = dot(c, vec3(0.299, 0.587, 0.114));
-  c = mix(c, vec3(luma), haze * 0.24);
-  c = mix(c, vec3(0.94, 0.94, 0.96), haze * 0.12 * (1.0 - night));
-
-  // Night deepens everything toward indigo.
-  vec3 dusk = c * vec3(0.36, 0.36, 0.52) + vec3(0.025, 0.022, 0.06);
-  c = mix(c, dusk, night * 0.82);
-
-  c *= 1.0 - 0.14 * length(uv - 0.5);
-  c += (hash(gl_FragCoord.xy + fract(time) * 91.7) - 0.5) * (0.02 + 0.035 * grain);
+  c = mix(c, vec3(luma), haze * 0.45);
+  c *= 1.0 - 0.14 * night;
+  // Stable film grain instead of per-frame noise.
+  c += (hash(gl_FragCoord.xy) - 0.5) * (0.022 + 0.04 * grain);
   color = vec4(c, 1.0);
 }`;
 
@@ -155,6 +118,7 @@ export default function ArtCanvas({ atmosphere, still }: { atmosphere: Atmospher
       console.warn("Background art disabled:", error);
       return;
     }
+    element.hidden = false;
     gl.useProgram(program);
     const buffer = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
@@ -185,7 +149,7 @@ export default function ArtCanvas({ atmosphere, still }: { atmosphere: Atmospher
     window.addEventListener("pointermove", onPointer, { passive: true });
 
     const resize = () => {
-      // Soft art loses nothing at low resolution, and it keeps phones cool.
+      // Keep the fragment count bounded on phones and high-DPI displays.
       const scale = Math.min(0.6, 900 / Math.max(window.innerWidth, window.innerHeight));
       element.width = Math.max(1, Math.round(window.innerWidth * scale));
       element.height = Math.max(1, Math.round(window.innerHeight * scale));
@@ -244,5 +208,5 @@ export default function ArtCanvas({ atmosphere, still }: { atmosphere: Atmospher
     };
   }, [still]);
 
-  return <canvas ref={canvas} className="art-canvas" aria-hidden="true" />;
+  return <canvas ref={canvas} hidden className="art-canvas" aria-hidden="true" />;
 }
