@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Aperture } from "lucide-react";
 import { Dialog } from "@headlessui/react";
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 import { Link, useLocation } from "react-router-dom";
@@ -18,6 +19,7 @@ export default function NavBar() {
         setOpen(false);
         if (pathname === "/" && !hash) window.scrollTo(0, 0);
       }} className="brand">
+      <Aperture aria-hidden size={26} strokeWidth={1.65} />
       shoaibhuq.com
     </Link>
   );
@@ -38,8 +40,8 @@ export default function NavBar() {
   ));
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 glass-nav px-3 pt-3 sm:px-5 sm:pt-4">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between h-[60px] pl-6 pr-3 lg:pr-7" aria-label="Global">
+    <header className="fixed inset-x-0 top-0 z-50 glass-nav">
+      <nav className="mx-auto flex max-w-7xl items-center justify-between h-[76px]" aria-label="Global">
         {home}
         <button className="lg:hidden text-ink p-2" onClick={() => setOpen(true)} aria-label="Open main menu">
           <Bars3Icon className="h-6 w-6" />

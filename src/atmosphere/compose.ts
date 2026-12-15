@@ -12,34 +12,35 @@ export type Particles =
 export type Echo = { x: number; y: number; radius: number; strength: number; color: RGB };
 
 export type Atmosphere = {
-  /** Five pastel colours for the painting, 0–1 RGB. */
+  /** Five colours for the exposure, 0–1 RGB. */
   colors: RGB[];
   params: {
     turbulence: number; flow: number; fracture: number; strata: number;
     bloom: number; haze: number; grain: number; night: number;
   };
-  /** One soft form per recent week of news, newest first. */
+  /** One refracted ring per recent week of news, newest first. */
   echoes: Echo[];
   particles: { kind: Particles; amount: number; wind: number; ash: number };
   theme: { dark: boolean; ink: RGB; inkSoft: RGB; paper: RGB; accent: RGB; glow: RGB };
 };
 
-// Five pastel hues per season: [hue, saturation %, lightness %].
+// [hue, saturation %, lightness %]. Each exposure has a near-black base,
+// a shadow, a main light, a warm edge and a reflected light.
 const PALETTES: Record<Season, HSL[]> = {
-  winter: [[208, 62, 86], [258, 45, 87], [188, 42, 87], [328, 42, 89], [224, 32, 79]],
-  spring: [[142, 46, 84], [340, 62, 89], [52, 78, 86], [200, 62, 87], [276, 46, 86]],
-  summer: [[22, 86, 85], [196, 70, 84], [47, 86, 84], [350, 76, 87], [172, 52, 81]],
-  autumn: [[26, 72, 84], [10, 56, 83], [40, 62, 81], [300, 30, 84], [150, 24, 79]],
+  winter: [[220, 54, 5], [219, 75, 18], [209, 98, 54], [33, 100, 60], [185, 93, 49]],
+  spring: [[173, 50, 5], [165, 77, 13], [166, 95, 39], [72, 97, 56], [200, 97, 48]],
+  summer: [[237, 55, 6], [250, 68, 19], [241, 100, 65], [27, 100, 56], [337, 95, 54]],
+  autumn: [[344, 49, 5], [351, 72, 15], [359, 99, 48], [19, 100, 60], [32, 99, 51]],
 };
 
 // The colour each kind of news leans toward, mixed into that week's echo.
 const MOOD_HUES: Record<MoodName, HSL> = {
-  tension: [348, 46, 79],
-  grief: [252, 22, 79],
-  strain: [40, 52, 77],
-  hope: [150, 46, 81],
-  unrest: [18, 62, 81],
-  nature: [195, 52, 81],
+  tension: [348, 90, 54],
+  grief: [252, 68, 60],
+  strain: [40, 91, 52],
+  hope: [150, 85, 46],
+  unrest: [18, 94, 50],
+  nature: [195, 93, 48],
 };
 
 const clamp = (value: number, low = 0, high = 1) => Math.min(high, Math.max(low, value));
@@ -78,7 +79,7 @@ export function weekColor(week: WorldWeek): RGB {
   return names.reduce<RGB>((sum, name, i) => {
     total += weights[i];
     return mix(sum, hslToRgb(MOOD_HUES[name]), weights[i] / total);
-  }, hslToRgb([215, 30, 90]));
+  }, hslToRgb([215, 56, 52]));
 }
 
 const WET: Condition[] = ["drizzle", "rain", "storm"];
@@ -113,7 +114,9 @@ export function compose({ season, progress, light, weather, week, history }: {
     // Weather and sorrow mute the colour, but never all the way to grey.
     s *= Math.max(0.55, 1 - cloud * 0.2 - grief * 0.22 - fog * 0.22 - snow * 0.2 - storm * 0.18);
     s *= 1 + hope * 0.18 + warmth * 0.08;
-    l += cloud * 2 + snow * 4 + hope * 2 - storm * 7 - grief * 2;
+    // Vary the exposure rather than ever switching back to white paper.
+    if (i === 0) l += 2 * (1 - light.night) - storm;
+    else l += snow * 3 + hope * 3 - storm * 5 - grief * 2 - light.night * 3;
     return [h, s, l];
   };
 
@@ -165,26 +168,15 @@ export function compose({ season, progress, light, weather, week, history }: {
     ? clamp(0.3 + (weather?.precipitation ?? 0.5) / 4)
     : clamp(1 - cloud * 0.7);
 
-  const hue = colors.reduce((sum, color) => mix(sum, color, 0.5), colors[0]);
-  const accentHsl = adjust(PALETTES[season][3], 3);
-  const dark = night > 0.55;
-  const theme = dark
-    ? {
-      dark,
-      ink: mix(hue, [1, 1, 1], 0.88),
-      inkSoft: mix(hue, [1, 1, 1], 0.62),
-      paper: mix(hue, [0.05, 0.05, 0.09], 0.86),
-      accent: hslToRgb([accentHsl[0], 72, 80]),
-      glow: colors[1],
-    }
-    : {
-      dark,
-      ink: mix(hue, [0.07, 0.06, 0.1], 0.9),
-      inkSoft: mix(hue, [0.12, 0.11, 0.16], 0.68),
-      paper: mix(hue, [1, 1, 1], 0.8),
-      accent: hslToRgb([accentHsl[0], 48, 40]),
-      glow: colors[1],
-    };
+  const theme = {
+    dark: true,
+    ink: mix(colors[0], [1, 0.99, 0.96], 0.97),
+    inkSoft: mix(colors[0], [0.96, 0.97, 1], 0.8),
+    paper: mix(colors[0], [0.025, 0.026, 0.035], 0.65),
+    // Maintain a bright, legible highlight even through heavy cloud cover.
+    accent: mix(colors[3], [1, 0.92, 0.65], 0.32),
+    glow: colors[2],
+  };
 
   return {
     colors,
