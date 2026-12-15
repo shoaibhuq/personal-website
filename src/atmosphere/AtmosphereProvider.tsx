@@ -1,3 +1,4 @@
+import WorldArt from "./WorldArt";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import type { Weather } from "../../api/weather";
 import ArtCanvas from "./ArtCanvas";
@@ -105,6 +106,7 @@ export default function AtmosphereProvider({ children }: { children: ReactNode }
   return (
     <AtmosphereContext.Provider value={state}>
       <ArtCanvas atmosphere={atmosphere} still={still} />
+      <WorldArt week={week} still={still} />
       {!still && <WeatherLayer atmosphere={atmosphere} />}
       {children}
     </AtmosphereContext.Provider>

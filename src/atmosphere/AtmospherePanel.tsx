@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Clock3, Link2, X } from "lucide-react";
 import { describeWeather, weekColor } from "./compose";
+import { selectStudies, STUDIES } from "./artStudies";
 import { useAtmosphere } from "./context";
 import { fromLocal, localDate, localParts, LOCATION, seasonLabel } from "./sky";
 
@@ -34,6 +35,7 @@ export default function AtmospherePanel() {
     };
   }, [open]);
 
+  const studies = selectStudies(week);
   const conditions = describeWeather(weather, light.night);
   const moment = at.toLocaleString("en-US", {
     timeZone: LOCATION.timeZone, month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit",
@@ -74,8 +76,20 @@ export default function AtmospherePanel() {
           </dl>
           <p className="atmosphere-note">
             The light trails follow {LOCATION.name}’s weather, season and time of day.
-            Each ring reflects a week of world news.
+            The abstract shapes interpret the prevailing themes in that week’s headlines.
           </p>
+
+          {studies.length > 0 && (
+            <div className="atmosphere-art-reference">
+              <p className="eyebrow">Art studies</p>
+              <ul>{studies.map(({ mood }) => {
+                const { title, reference, form } = STUDIES[mood];
+                return <li key={mood}><strong>{title}</strong> <span>· {form}</span>
+                  <a href={reference.url} target="_blank" rel="noreferrer">{reference.artist}, <cite>{reference.work}</cite></a>
+                </li>;
+              })}</ul>
+            </div>
+          )}
 
           <form className="atmosphere-visit" onSubmit={go}>
             <label>

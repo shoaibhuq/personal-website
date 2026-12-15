@@ -47,6 +47,8 @@ test("paints the page from Dallas's weather and the week's reading", async () =>
   const panel = screen.getByRole("region", { name: "Atmosphere" });
   expect(within(panel).getByText("Right now in Dallas")).toBeInTheDocument();
   expect(within(panel).getByText("Week of Dec 7, 2026")).toBeInTheDocument();
+  expect(within(panel).getByText("Fractured orbit")).toBeInTheDocument();
+  expect(within(panel).getByRole("link", { name: /Kandinsky/ })).toHaveAttribute("href", "https://www.guggenheim.org/artwork/1924");
   expect(within(panel).getAllByRole("button", { name: /^Week of/ })).toHaveLength(2);
 });
 
