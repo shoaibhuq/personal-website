@@ -291,7 +291,12 @@ describe("weeks, momentum and the index", () => {
 
   test("parseIndex accepts the committed index and rejects junk", () => {
     const committed = readFileSync(path.join(HERE, "..", "public", "world", "index.json"), "utf8");
-    assert.deepEqual(mood.parseIndex(committed), { version: 1, weeks: [] });
+    const index = mood.parseIndex(committed);
+    for (const entry of index.weeks) {
+      const file = path.join(HERE, "..", "public", "world", `${entry.week}.json`);
+      const snapshot = JSON.parse(readFileSync(file, "utf8"));
+      assert.deepEqual(mood.updateIndex(mood.emptyIndex(), snapshot).weeks, [entry]);
+    }
     assert.throws(() => mood.parseIndex("{"));
     assert.throws(() => mood.parseIndex('{"version":1}'));
     assert.throws(() => mood.parseIndex('{"version":1,"weeks":[{"week":"last week","mood":{}}]}'));

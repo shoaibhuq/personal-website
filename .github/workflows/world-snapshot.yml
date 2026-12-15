@@ -1,7 +1,4 @@
-# Weekly world-mood snapshot for the site's background art.
-# Reads public news feeds, writes aggregate scores (never headline text) to
-# public/world/<week>.json and public/world/index.json, and commits them.
-# See scripts/world-snapshot.mjs.
+# Generate aggregate news data and propose it for review, never push to main.
 name: World snapshot
 
 on:
@@ -16,10 +13,13 @@ on:
 
 jobs:
   snapshot:
+    # Manual dispatches from unmerged branches must not get a write token.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: write
+      pull-requests: write
     concurrency: world-snapshot
     steps:
       - uses: actions/checkout@v5
@@ -28,29 +28,15 @@ jobs:
         with:
           node-version: 24
 
-      # A quoted glob, expanded by Node: `node --test scripts/` would try to
-      # run the directory itself as a module.
       - name: Test
-        run: node --test "scripts/*-test.mjs"
+        run: npm run test:scripts
 
       - name: Take snapshot
         id: snapshot
         run: node scripts/world-snapshot.mjs
 
-      - name: Commit snapshot
+      - name: Propose snapshot
         env:
+          GH_TOKEN: ${{ github.token }}
           WEEK: ${{ steps.snapshot.outputs.week }}
-        run: |
-          if [ -z "$(git status --porcelain -- public/world)" ]; then
-            echo "public/world is unchanged; nothing to commit."
-            exit 0
-          fi
-          if [ -z "$WEEK" ]; then
-            WEEK="$(ls public/world | grep -E '^[0-9]{4}-[0-9]{2}-[0-9]{2}\.json$' | sort | tail -n 1 | sed 's/\.json$//')"
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/world
-          git commit -m "World snapshot for week of $WEEK"
-          git pull --rebase origin "$GITHUB_REF_NAME"
-          git push origin "HEAD:$GITHUB_REF_NAME"
+        run: bash scripts/propose-world-snapshot.sh

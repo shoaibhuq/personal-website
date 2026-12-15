@@ -1,1 +1,19 @@
-{"version":1,"weeks":[]}
+{
+  "version": 1,
+  "weeks": [
+    {
+      "week": "2026-12-14",
+      "mood": {
+        "tension": 0.761,
+        "grief": 0.567,
+        "strain": 0.513,
+        "hope": 0.568,
+        "unrest": 0.397,
+        "nature": 0.312
+      },
+      "focus": 0.206,
+      "intensity": 0.832,
+      "momentum": 0.559
+    }
+  ]
+}
