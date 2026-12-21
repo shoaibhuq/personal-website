@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "week": "2026-12-21",
+  "generatedAt": "2026-12-21T15:53:19.042Z",
+  "headlineCount": 249,
+  "sources": [
+    {
+      "name": "BBC World",
+      "items": 32
+    },
+    {
+      "name": "BBC Middle East",
+      "items": 15
+    },
+    {
+      "name": "BBC Business",
+      "items": 35
+    },
+    {
+      "name": "Al Jazeera",
+      "items": 25
+    },
+    {
+      "name": "NPR World",
+      "items": 10
+    },
+    {
+      "name": "NPR Economy",
+      "items": 5
+    },
+    {
+      "name": "Guardian World",
+      "items": 45
+    },
+    {
+      "name": "Guardian Middle East",
+      "items": 20
+    },
+    {
+      "name": "Guardian Business",
+      "items": 15
+    },
+    {
+      "name": "NYT World",
+      "items": 57
+    },
+    {
+      "name": "NYT Economy",
+      "items": 6
+    }
+  ],
+  "mood": {
+    "tension": 0.732,
+    "grief": 0.578,
+    "strain": 0.23,
+    "hope": 0.425,
+    "unrest": 0.641,
+    "nature": 0.275
+  },
+  "focus": 0.213,
+  "intensity": 0.819,
+  "momentum": -0.014,
+  "themes": {
+    "tension": {
+      "hits": 82,
+      "top": [
+        ["killed", 22],
+        ["attacks", 15],
+        ["military", 12],
+        ["war", 12],
+        ["explosion", 9],
+        ["escalating", 7]
+      ]
+    },
+    "grief": {
+      "hits": 43,
+      "top": [
+        ["injured", 10],
+        ["dead", 6],
+        ["death", 6],
+        ["dies", 6],
+        ["died", 5],
+        ["hospital", 4]
+      ]
+    },
+    "strain": {
+      "hits": 13,
+      "top": [
+        ["cost of living", 2],
+        ["inflation", 2],
+        ["sanctions", 2],
+        ["tariffs", 2],
+        ["deficit", 1],
+        ["disruptions", 1]
+      ]
+    },
+    "hope": {
+      "hits": 23,
+      "top": [
+        ["rescue", 7],
+        ["hopes", 5],
+        ["peace", 5],
+        ["agreement", 3],
+        ["ceasefire", 2],
+        ["celebrated", 2]
+      ]
+    },
+    "unrest": {
+      "hits": 51,
+      "top": [
+        ["protests", 20],
+        ["scandal", 7],
+        ["vote", 6],
+        ["elected", 5],
+        ["arrested", 4],
+        ["opposition", 4]
+      ]
+    },
+    "nature": {
+      "hits": 10,
+      "top": [
+        ["flood", 3],
+        ["storm", 3],
+        ["weather", 3],
+        ["bushfire", 2],
+        ["el nino", 2],
+        ["heatwave", 2]
+      ]
+    }
+  }
+}
