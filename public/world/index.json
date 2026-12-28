@@ -14,6 +14,20 @@
       "focus": 0.206,
       "intensity": 0.832,
       "momentum": 0.559
+    },
+    {
+      "week": "2026-12-28",
+      "mood": {
+        "tension": 0.858,
+        "grief": 0.618,
+        "strain": 0.425,
+        "hope": 0.432,
+        "unrest": 0.577,
+        "nature": 0.347
+      },
+      "focus": 0.193,
+      "intensity": 0.864,
+      "momentum": 0.06
     }
   ]
 }

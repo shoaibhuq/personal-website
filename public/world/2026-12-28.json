@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "week": "2026-12-28",
+  "generatedAt": "2026-12-28T17:01:46.718Z",
+  "headlineCount": 244,
+  "sources": [
+    {
+      "name": "BBC World",
+      "items": 23
+    },
+    {
+      "name": "BBC Middle East",
+      "items": 16
+    },
+    {
+      "name": "BBC Business",
+      "items": 35
+    },
+    {
+      "name": "Al Jazeera",
+      "items": 25
+    },
+    {
+      "name": "NPR World",
+      "items": 10
+    },
+    {
+      "name": "NPR Economy",
+      "items": 8
+    },
+    {
+      "name": "Guardian World",
+      "items": 45
+    },
+    {
+      "name": "Guardian Middle East",
+      "items": 20
+    },
+    {
+      "name": "Guardian Business",
+      "items": 15
+    },
+    {
+      "name": "NYT World",
+      "items": 55
+    },
+    {
+      "name": "NYT Economy",
+      "items": 4
+    }
+  ],
+  "mood": {
+    "tension": 0.858,
+    "grief": 0.618,
+    "strain": 0.425,
+    "hope": 0.432,
+    "unrest": 0.577,
+    "nature": 0.347
+  },
+  "focus": 0.193,
+  "intensity": 0.864,
+  "momentum": 0.06,
+  "themes": {
+    "tension": {
+      "hits": 119,
+      "top": [
+        ["strike", 41],
+        ["attack", 37],
+        ["military", 35],
+        ["killed", 19],
+        ["war", 19],
+        ["drone", 14]
+      ]
+    },
+    "grief": {
+      "hits": 47,
+      "top": [
+        ["death", 17],
+        ["injured", 11],
+        ["aid", 4],
+        ["hospital", 4],
+        ["civilians", 3],
+        ["died", 3]
+      ]
+    },
+    "strain": {
+      "hits": 27,
+      "top": [
+        ["disrupted", 6],
+        ["inflation", 6],
+        ["debt", 3],
+        ["shortages", 3],
+        ["cost of living", 2],
+        ["gas prices", 2]
+      ]
+    },
+    "hope": {
+      "hits": 23,
+      "top": [
+        ["celebrate", 6],
+        ["ceasefire", 4],
+        ["hope", 3],
+        ["peace", 3],
+        ["truce", 3],
+        ["agreement", 2]
+      ]
+    },
+    "unrest": {
+      "hits": 42,
+      "top": [
+        ["protests", 13],
+        ["election", 7],
+        ["arrest", 5],
+        ["crackdown", 5],
+        ["detained", 5],
+        ["demonstrators", 3]
+      ]
+    },
+    "nature": {
+      "hits": 13,
+      "top": [
+        ["storm", 5],
+        ["weather", 4],
+        ["el nino", 3],
+        ["avalanches", 2],
+        ["flooding", 2],
+        ["heavy rain", 2]
+      ]
+    }
+  }
+}
