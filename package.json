@@ -63,7 +63,7 @@
   "overrides": {
     "@babel/plugin-transform-runtime": "^7.29.0",
     "glob": "^15.0.3",
-    "minimatch": "^11.0.13",
+    "minimatch": "^11.0.31",
     "esbuild": "^0.28.2"
   }
 }
